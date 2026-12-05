@@ -1,7 +1,9 @@
-# Sajilo Sewa clone
+# Bijay Electronics website
 
-A local copy of the sajilosewa.com home page (captured 2026-12-05), rebuilt in Next.js 16 + Tailwind v4.
-For learning and reference only: it uses Sajilo Sewa's name, branding and content, so don't publish or deploy it.
+The website for **Bijay Electronics**: electronics and electrical repair across Kathmandu, Lalitpur and Bhaktapur,
+from the office in Madhyapur Thimi. Live at https://bijayghaju.com.np.
+
+Next.js 16. English at `/`, Nepali at `/ne`.
 
 ## Run it
 ```
@@ -10,13 +12,24 @@ npm run dev        # http://localhost:3000
 ```
 `npm run check` runs lint, typecheck and a production build.
 
-## What's where
-- `src/app/page.tsx`: the page (header, hero, banners, categories, services, AMC plans, project, testimonials, app promo, steps, footer)
-- `src/components/sites/sajilosewa/`: components. `data.ts` holds the content; `header.tsx`, `hero.tsx`, `carousels.tsx`, `promo-modal.tsx` are the interactive parts
-- `public/sites/sajilosewa/`: all images (re-download with `node scripts/download-sajilosewa-assets.mjs`)
-- `docs/research/sajilosewa/`: behaviour notes, page map, captured HTML, and converted JSX per section
-- `docs/design-references/sajilosewa/`: screenshots of the original, and side-by-side QA shots
+## Where things are
+- `src/components/sites/bijay/content.ts`: every word on the page in English and Nepali, the 18 repairs, and the
+  contact details (phone, WhatsApp, areas, office, hours). Edit text here.
+- `src/components/sites/bijay/`: the page sections (`header.tsx`, `hero.tsx` with the booking form, `sections.tsx`)
+  and `seo.ts` (titles, descriptions, structured data, the site address).
+- `src/app/api/book/route.ts`: the booking form's email sender.
+- `src/app/robots.ts`, `sitemap.ts`, `manifest.ts`, `llms.txt/route.ts`: files for search engines and AI assistants.
+- `public/sites/bijay/`: logos, icons, share image, hero picture.
 
-## Not wired up
-Search, "Send OTP" and "Get Free Quote" have no backend. Links keep the original site's paths, so most lead to a 404 here.
-"# Bijay-Ghaju" 
+## Repair photos
+Put a 4:3 picture (800px wide or more) in `public/sites/bijay/repairs/` and add
+`photo: "/sites/bijay/repairs/<file>"` to that repair in `content.ts`.
+
+## Booking emails
+Bookings are emailed through Gmail. Set these as environment variables (in Vercel: Settings, Environment Variables;
+locally: `.env.local`, which git ignores):
+- `GMAIL_USER`: the Gmail address that sends the emails
+- `GMAIL_APP_PASSWORD`: a Google app password (https://myaccount.google.com/apppasswords), not the normal password
+- `BOOKING_TO`: the inbox that receives bookings (empty = `GMAIL_USER`)
+
+Without them the form still works and offers Call and WhatsApp instead.

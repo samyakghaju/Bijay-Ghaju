@@ -1,0 +1,59 @@
+import { CONTACT, dict, repairs } from "@/components/sites/bijay/content";
+import { SITE_URL, seo } from "@/components/sites/bijay/seo";
+
+export const dynamic = "force-static";
+
+/**
+ * /llms.txt: a plain-text summary for AI assistants (the llmstxt.org convention), built from the same words as the
+ * page so the two never disagree.
+ */
+export function GET() {
+  const en = dict.en;
+  const group = (g: string) =>
+    repairs
+      .filter((r) => r.group === g)
+      .map((r) => `- ${r.en[0]}: ${r.en[1]}`)
+      .join("\n");
+  const body = `# Bijay Electronics
+
+> ${seo.en.description}
+
+Bijay Electronics (बिजय इलेक्ट्रोनिक्स) is an electronics and electrical repair business with more than 20 years of experience. Its office is in ${CONTACT.office.en}, Nepal, and its technicians make home visits across ${CONTACT.areas.en}. Customers can also bring devices to the office.
+
+## Contact
+- Phone: ${CONTACT.phone} (+977 ${CONTACT.phone})
+- WhatsApp: https://wa.me/${CONTACT.whatsapp}
+- Office: ${CONTACT.office.en}
+- Areas served: ${CONTACT.areas.en}
+- Opening hours: ${CONTACT.hours.en}
+- Online booking: ${SITE_URL}/#book
+- Languages: English and Nepali
+
+## Repairs
+### ${en.repairs.groups.home}
+${group("home")}
+
+### ${en.repairs.groups.gadgets}
+${group("gadgets")}
+
+### ${en.repairs.groups.electrical}
+${group("electrical")}
+
+### ${en.repairs.emergencyTitle}
+${en.repairs.emergencyText}
+
+## How a repair works
+${en.how.steps.map(([h, p], i) => `${i + 1}. ${h}: ${p}`).join("\n")}
+
+## Areas covered
+${en.areasSec.districts.map(([d, , places]) => `- ${d}: ${places}, and the rest of the district`).join("\n")}
+
+## FAQ
+${en.faq.items.map(([q, a]) => `### ${q}\n${a}`).join("\n\n")}
+
+## Pages
+- [English](${SITE_URL}/)
+- [नेपाली (Nepali)](${SITE_URL}/ne)
+`;
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+}

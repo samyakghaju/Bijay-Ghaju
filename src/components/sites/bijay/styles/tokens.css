@@ -1,0 +1,114 @@
+/* Hallmark brand tokens · Sajilo Sewa · from .hallmark/brand-spec.md (fetched site CSS), converted to OKLCH.
+   Posture: full palette, four roles, each with a job (colour psychology, ui-ux-pro-max "Home Services": trust blue
+   + safety orange + professional grey):
+   - paper   warm off-white: home, comfort; the page reads like a clean house, not an office
+   - ink     near-black tinted toward navy: reliability in every line of text
+   - field   Sajilo's own navy (--color-accent on the live site, the uniform colour): trust, used for the footer
+   - accent  Sajilo's terracotta, only on things you press: action and warmth, never decoration
+   - seal    green, only on safety facts (verified pros, the warranty): reassurance at the moment of doubt
+   The signature terracotta #c8502a carries the hero frame; buttons use the site's own deeper hover shade
+   (#b34620) so their label clears 4.5:1. */
+:root {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(52.9% 0.106 154.6);
+
+  /* Bijay Electronics: electric blue (trust, competence: the brand) + yellow (energy, "power on": only on
+     things you press, with dark text so the label clears 4.5:1 easily). A cool, clean white ground. */
+  --color-paper: oklch(98.4% 0.004 250);
+  --color-paper-2: oklch(96.2% 0.01 250);
+  --color-paper-3: oklch(93% 0.016 250);
+  --color-ink: oklch(20% 0.03 262);
+  --color-ink-2: oklch(34% 0.04 262);
+  --color-muted: oklch(47% 0.03 262);
+  --color-rule: oklch(90% 0.012 250);
+  --color-rule-strong: oklch(83% 0.016 250);
+  --color-edge: oklch(58% 0.03 262);
+
+  --color-brand: oklch(49.6% 0.278 263.8); /* #003ffc, the cap in the Bijay mascot */
+  --color-accent: oklch(86.5% 0.175 92);
+  --color-accent-hover: oklch(81% 0.175 85);
+  --color-accent-ink: oklch(20% 0.03 262);
+  --color-accent-soft: oklch(96.5% 0.06 95);
+  --color-focus: oklch(49.6% 0.278 263.8);
+
+  --color-field: oklch(30% 0.14 264);
+  --color-field-2: oklch(36% 0.16 264);
+  --color-on-field: oklch(97% 0.01 250);
+  --color-on-field-muted: oklch(84% 0.04 255);
+  --color-field-rule: oklch(44% 0.12 264);
+  --color-focus-on-field: oklch(86.5% 0.175 92);
+
+  --color-seal: oklch(52.9% 0.106 154.6);
+  --color-seal-soft: oklch(94.7% 0.021 156.8);
+  --color-seal-ink: oklch(44% 0.095 155);
+  --color-whatsapp: oklch(72% 0.17 150);
+  --color-whatsapp-ink: oklch(22% 0.04 150);
+
+  --font-display: var(--ss2-sans), "Plus Jakarta Sans", var(--deva), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--ss2-sans), "Plus Jakarta Sans", var(--deva), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px oklch(20% 0.01 245 / 0.06);
+  --shadow-float: 0 2px 8px oklch(20% 0.01 245 / 0.18);
+  --color-scrim: oklch(21% 0.014 245 / 0.45);
+  --tracking-display: -0.025em;
+  --display-weight: 700;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --rule-hair: 1px;
+  --nav-h: 88px;
+
+  /* taste-skill's moment kit reads these names: mapped onto the tokens above */
+  --s-2: var(--space-xs); --s-3: var(--space-sm); --s-4: var(--space-md); --s-5: var(--space-lg);
+  --s-6: 32px; --s-7: 48px;
+  --r-md: var(--radius-control); --r-lg: var(--radius-card);
+  --t-small: var(--text-sm); --t-lead: var(--text-lead); --t-h3: var(--text-title);
+  --font-text: var(--font-body);
+  --bg: var(--color-paper); --ink: var(--color-ink); --muted: var(--color-muted); --surface: var(--color-paper-2);
+  --nav: var(--nav-h); --display-tracking: var(--tracking-display);
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; --nav-h: 76px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
