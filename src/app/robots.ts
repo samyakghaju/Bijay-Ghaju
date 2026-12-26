@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/components/sites/bijay/seo";
 
-/** Search engines and AI answer engines are all welcome; the booking endpoint and the archived clone are not pages. */
+/** Search engines and AI answer engines are all welcome; the booking endpoint is not a page. */
 export default function robots(): MetadataRoute.Robots {
-  const off = ["/api/", "/sajilo-clone"];
+  const off = ["/api/"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: off },

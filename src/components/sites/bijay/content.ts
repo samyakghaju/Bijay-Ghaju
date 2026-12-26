@@ -6,8 +6,11 @@ export const CONTACT = {
   phone: "9840051000",
   whatsapp: "9779840051000", // with Nepal's country code, for wa.me links
   areas: { en: "Kathmandu, Lalitpur and Bhaktapur", ne: "काठमाडौं, ललितपुर र भक्तपुर" },
-  office: { en: "Madhyapur Thimi, Bhaktapur", ne: "मध्यपुर थिमि, भक्तपुर" },
-  officeMap: "https://www.openstreetmap.org/search?query=Madhyapur%20Thimi%2C%20Bhaktapur",
+  office: { en: "Himchuli Academy, Madhyapur Thimi, Bhaktapur", ne: "हिमचुली एकेडेमी, मध्यपुर थिमि, भक्तपुर" },
+  officeMap: "https://share.google/rYQYcVro8bQdv3sx8", // the Google Business listing
+  geo: { latitude: 27.68785, longitude: 85.38218 }, // Himchuli Academy, from OpenStreetMap
+  opens: "07:00", // the same hours as below, in the form search engines read
+  closes: "20:00",
   hours: { en: "7 AM to 8 PM", ne: "बिहान ७ बजेदेखि बेलुका ८ बजेसम्म" },
 };
 
@@ -111,8 +114,8 @@ export const dict = {
       h2: "Questions people ask",
       items: [
         ["Do I pay before you fix it?", "No. We check the fault and tell you the price first. You pay once the repair is done and tested in front of you."],
-        ["Is there a charge just to check it?", "If a home visit or a check-up has a fee, we tell you on the phone before we come, so there are no surprises."],
-        ["Which areas do you come to?", "Anywhere in Kathmandu, Lalitpur and Bhaktapur. You can also bring your device to our office in Madhyapur Thimi, Bhaktapur."],
+        ["Is there a charge just to check it?", "If your visit or check-up has a fee, we tell you the exact amount on the phone first. Nobody comes until you say yes to it."],
+        ["Which areas do you come to?", "Anywhere in Kathmandu, Lalitpur and Bhaktapur. You can also bring your device to our office at Himchuli Academy, Madhyapur Thimi, Bhaktapur."],
         ["How long does a repair take?", "Small faults are often fixed on the spot. If a part has to be ordered, we tell you how long it will take before we start."],
         ["Can you fix old or less common models?", "After 20+ years we have seen most brands and older models. Tell us the make and model when you book and we'll tell you straight away."],
         ["What if it can't be repaired?", "We tell you honestly and explain your options, including whether a replacement makes more sense."],
@@ -137,7 +140,7 @@ export const dict = {
       areas: "We come to",
       office: "Office",
       hours: "Opening hours",
-      map: "Open in map",
+      map: "Open in Google Maps",
       chat: "Chat on WhatsApp",
     },
     foot: {
@@ -245,8 +248,8 @@ export const dict = {
       h2: "धेरैले सोध्ने प्रश्न",
       items: [
         ["मर्मत गर्नुअघि नै पैसा तिर्नुपर्छ?", "पर्दैन। पहिले गल्ती जाँचेर मूल्य बताउँछौं। मर्मत सकिएर तपाईंकै अगाडि चलाएर जाँचेपछि मात्र तिर्नुहुन्छ।"],
-        ["जाँच्न मात्रै पनि शुल्क लाग्छ?", "घरमा आउने वा जाँच्ने शुल्क लाग्ने भए, आउनुअघि नै फोनमा बताउँछौं, ताकि पछि अचम्म नहोस्।"],
-        ["कुन-कुन ठाउँमा आउनुहुन्छ?", "काठमाडौं, ललितपुर र भक्तपुरभरि। उपकरण मध्यपुर थिमि, भक्तपुरस्थित हाम्रो कार्यालयमा पनि ल्याउन सक्नुहुन्छ।"],
+        ["जाँच्न मात्रै पनि शुल्क लाग्छ?", "घरमा आउने वा जाँच्ने शुल्क लाग्ने भए, पहिले नै फोनमा ठ्याक्कै रकम बताउँछौं। तपाईंले हुन्छ भनेपछि मात्र हामी आउँछौं।"],
+        ["कुन-कुन ठाउँमा आउनुहुन्छ?", "काठमाडौं, ललितपुर र भक्तपुरभरि। उपकरण मध्यपुर थिमि, भक्तपुरको हिमचुली एकेडेमीस्थित हाम्रो कार्यालयमा पनि ल्याउन सक्नुहुन्छ।"],
         ["मर्मत गर्न कति समय लाग्छ?", "साना समस्या प्रायः तुरुन्तै बन्छन्। पार्ट मगाउनुपर्ने भए, काम सुरु गर्नुअघि नै कति समय लाग्छ बताउँछौं।"],
         ["पुराना वा कम पाइने मोडल पनि बनाउनुहुन्छ?", "२० वर्षभन्दा बढीमा हामीले धेरैजसो ब्रान्ड र पुराना मोडल देखिसकेका छौं। बुक गर्दा ब्रान्ड र मोडल भन्नुहोस्, हामी तुरुन्तै बताउँछौं।"],
         ["मर्मत गर्नै नसकिने भए के हुन्छ?", "हामी इमानदारीपूर्वक भन्छौं र नयाँ किन्नु उपयुक्त हुन्छ कि हुँदैन सहित विकल्पहरू बुझाउँछौं।"],
@@ -271,7 +274,7 @@ export const dict = {
       areas: "सेवा क्षेत्र",
       office: "कार्यालय",
       hours: "खुल्ने समय",
-      map: "नक्सामा हेर्नुहोस्",
+      map: "गुगल म्यापमा हेर्नुहोस्",
       chat: "ह्वाट्सएपमा कुरा गर्नुहोस्",
     },
     foot: {

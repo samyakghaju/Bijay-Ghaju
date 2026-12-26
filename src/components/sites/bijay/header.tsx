@@ -37,9 +37,9 @@ function Layer({ open, onClose, label, children }: { open: boolean; onClose: () 
 const Logo = () => (
   <>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="logo__mascot" src="/sites/bijay/mascot.png" alt="" width={256} height={243} />
+    <img className="logo__mascot" src="/sites/bijay/mascot.webp" alt="" width={256} height={243} />
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="logo__word" src="/sites/bijay/wordmark-blue.png" alt="Bijay Electronics" width={640} height={121} />
+    <img className="logo__word" src="/sites/bijay/wordmark-blue.webp" alt="Bijay Electronics" width={640} height={121} />
   </>
 );
 

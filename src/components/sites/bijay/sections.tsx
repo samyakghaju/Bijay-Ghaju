@@ -250,9 +250,9 @@ export function Contact() {
         </div>
         <div className="contact__card" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="contact__mascot" src="/sites/bijay/mascot.png" alt="" width={256} height={243} loading="lazy" />
+          <img className="contact__mascot" src="/sites/bijay/mascot.webp" alt="" width={256} height={243} loading="lazy" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="contact__word" src="/sites/bijay/wordmark-white.png" alt="" width={640} height={121} loading="lazy" />
+          <img className="contact__word" src="/sites/bijay/wordmark-white.webp" alt="" width={640} height={121} loading="lazy" />
         </div>
       </div>
     </section>
@@ -265,7 +265,7 @@ export function Footer() {
     <footer className="foot">
       <div className="container">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="foot__logo" src="/sites/bijay/wordmark-white.png" alt="Bijay Electronics" width={640} height={121} loading="lazy" />
+        <img className="foot__logo" src="/sites/bijay/wordmark-white.webp" alt="Bijay Electronics" width={640} height={121} loading="lazy" />
         <p className="foot__statement">{t.foot.statement}</p>
         <div className="foot__cols foot__cols--two">
           <nav aria-labelledby="f-links">

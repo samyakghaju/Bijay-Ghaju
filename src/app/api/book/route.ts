@@ -15,23 +15,41 @@ const VISITS = ["home", "shop"] as const;
 const WHEN = ["today", "tomorrow", "week", "any"] as const;
 const WHEN_LABEL: Record<(typeof WHEN)[number], string> = { today: "Today", tomorrow: "Tomorrow", week: "This week", any: "Any time" };
 
-// a light guard against floods: at most 5 bookings per visitor in 10 minutes (per server instance)
+// a light guard against floods: at most 5 bookings per visitor, and 3 per phone number, in 10 minutes. It counts per
+// server instance; a rate limit on /api/book in the Vercel Firewall is what counts across all of them.
+const WINDOW = 10 * 60_000;
 const hits = new Map<string, number[]>();
-function limited(ip: string) {
+function limited(key: string, max: number) {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000);
+  if (hits.size > 1000) for (const [k, times] of hits) if (times.every((t) => now - t >= WINDOW)) hits.delete(k);
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW);
   recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 5;
+  hits.set(key, recent);
+  return recent.length > max;
+}
+
+/** Browsers say which site a form was sent from; a booking may only come from this one. */
+function foreign(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host !== request.headers.get("host");
+  } catch {
+    return true;
+  }
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 
 export async function POST(request: Request) {
+  if (foreign(request)) return Response.json({ ok: false, error: "forbidden" }, { status: 403 });
+
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const parsed: unknown = await request.json();
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new Error("not an object");
+    body = parsed as Record<string, unknown>;
   } catch {
     return Response.json({ ok: false, error: "bad_request" }, { status: 400 });
   }
@@ -60,7 +78,7 @@ export async function POST(request: Request) {
   if (bad.length) return Response.json({ ok: false, error: "invalid", fields: bad }, { status: 422 });
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (limited(ip)) return Response.json({ ok: false, error: "too_many" }, { status: 429 });
+  if (limited(`ip:${ip}`, 5) || limited(`phone:${phone}`, 3)) return Response.json({ ok: false, error: "too_many" }, { status: 429 });
 
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");

@@ -4,6 +4,8 @@ import "./styles/bijay.css";
 
 import { Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 
+import { Analytics } from "@vercel/analytics/next";
+
 import { Header } from "./header";
 import { BookRepair, Hero } from "./hero";
 import type { Lang } from "./content";
@@ -18,7 +20,7 @@ const deva = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: ["400", "60
 /** The Bijay Electronics page, server-rendered in one language: "/" is English, "/ne" is Nepali. */
 export function BijayPage({ lang }: { lang: Lang }) {
   // "<" escaped so text inside the data can never close the script tag
-  const ld = JSON.stringify(bijayJsonLd(lang)).replace(/</g, "\u003c");
+  const ld = JSON.stringify(bijayJsonLd(lang)).replace(/</g, "\\u003c");
   return (
     <LangProvider lang={lang} className={`rd ${sans.variable} ${deva.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -36,6 +38,7 @@ export function BijayPage({ lang }: { lang: Lang }) {
       </main>
       <Footer />
       <WhatsApp />
+      <Analytics />
     </LangProvider>
   );
 }

@@ -28,9 +28,8 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
       <div className="hero__photo">
-        {/* stand-in photograph until Bijay Electronics sends its own workshop pictures */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/sites/bijay/hero-standin-1376.webp" srcSet="/sites/bijay/hero-standin-800.webp 800w, /sites/bijay/hero-standin-1376.webp 1376w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width={1376} height={768} fetchPriority="high" />
+        <img src="/sites/bijay/hero-bijay-1448.webp" srcSet="/sites/bijay/hero-bijay-800.webp 800w, /sites/bijay/hero-bijay-1448.webp 1448w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width={1448} height={1086} fetchPriority="high" />
       </div>
       <div className="container">
         <div className="hero__copy" data-enter>

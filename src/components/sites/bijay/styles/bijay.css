@@ -68,7 +68,7 @@
 .rd-drawer .logo__mascot { width: 40px; height: auto; }
 .rd .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(100svh, 820px); margin-top: calc(-1 * var(--nav-h)); padding-top: var(--nav-h); background: var(--color-field); color: var(--color-on-field); overflow: hidden; }
 .rd .hero__photo { position: absolute; inset: 0 0 0 38%; z-index: -1; }
-.rd .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+.rd .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .rd .hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-field) 0%, oklch(30% 0.14 264 / 0.85) 18%, oklch(30% 0.14 264 / 0) 60%); }
 .rd .hero__copy { max-width: 620px; padding-block: var(--space-2xl) var(--space-3xl); }
 .rd .hero__eyebrow { display: inline-flex; align-items: center; gap: var(--space-xs); margin: 0; padding: 6px var(--space-sm); border-radius: var(--radius-pill); background: oklch(100% 0 0 / 0.1); color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; }

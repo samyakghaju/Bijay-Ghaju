@@ -11,7 +11,7 @@ export default function GlobalNotFound() {
       <body style={{ margin: 0, minHeight: "100svh", display: "grid", placeItems: "center", background: "#0b2a7a", color: "#f4f6fb", fontFamily: "system-ui, sans-serif", textAlign: "center", padding: 24 }}>
         <main>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/sites/bijay/mascot.png" alt="" width={120} height={114} />
+          <img src="/sites/bijay/mascot.webp" alt="" width={120} height={114} />
           <h1 style={{ margin: "16px 0 8px", fontSize: 32 }}>This page isn&apos;t here</h1>
           <p style={{ margin: "0 0 24px", opacity: 0.85 }}>यो पेज भेटिएन।</p>
           <p style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
