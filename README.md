@@ -13,7 +13,7 @@ npm run dev        # http://localhost:3000
 `npm run check` runs lint, typecheck and a production build.
 
 ## Where things are
-- `src/components/sites/bijay/content.ts`: every word on the page in English and Nepali, the 15 repairs, and the
+- `src/components/sites/bijay/content.ts`: every word on the page in English and Nepali, the 14 repairs, and the
   contact details (phone, WhatsApp, areas, office, hours). Edit text here.
 - `src/components/sites/bijay/`: the page sections (`header.tsx`, `hero.tsx` with the booking form, `sections.tsx`)
   and `seo.ts` (titles, descriptions, structured data, the site address).

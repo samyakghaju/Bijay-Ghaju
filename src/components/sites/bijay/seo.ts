@@ -12,15 +12,15 @@ export const abs = (p: string) => `${SITE_URL}${p === "/" ? "" : p}` || SITE_URL
 
 export const seo = {
   en: {
-    title: "Bijay Electronics: TV, Fridge, AC & Electrical Repair in Kathmandu, Lalitpur, Bhaktapur",
+    title: "Bijay Electronics: TV, Fridge & Electrical Repair in Kathmandu, Lalitpur, Bhaktapur",
     description:
-      "20+ years repairing TVs, fridges, ACs, washing machines, phones, laptops and home wiring. Home visits across Kathmandu, Lalitpur and Bhaktapur. Price before work. Call 9840051000.",
+      "20+ years repairing TVs, fridges, washing machines, phones, laptops and home wiring. Home visits across Kathmandu, Lalitpur and Bhaktapur. Price before work. Call 9840051000.",
     locale: "en_US",
   },
   ne: {
-    title: "बिजय इलेक्ट्रोनिक्स: काठमाडौं, ललितपुर, भक्तपुरमा टिभी, फ्रिज, एसी र बिजुली मर्मत",
+    title: "बिजय इलेक्ट्रोनिक्स: काठमाडौं, ललितपुर, भक्तपुरमा टिभी, फ्रिज र बिजुली मर्मत",
     description:
-      "२० वर्षभन्दा बढीदेखि टिभी, फ्रिज, एसी, वासिङ मेसिन, मोबाइल, ल्यापटप र घरको वायरिङ मर्मत। काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा। काम अघि मूल्य। फोन: 9840051000।",
+      "२० वर्षभन्दा बढीदेखि टिभी, फ्रिज, वासिङ मेसिन, मोबाइल, ल्यापटप र घरको वायरिङ मर्मत। काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा। काम अघि मूल्य। फोन: 9840051000।",
     locale: "ne_NP",
   },
 } as const;
@@ -86,7 +86,7 @@ export function bijayJsonLd(lang: Lang) {
         },
         areaServed: cities,
         knowsLanguage: ["en", "ne"],
-        slogan: lang === "ne" ? `${t.hero.h1a} ${t.hero.h1b}` : "Broken TV, fridge or AC? We fix it.",
+        slogan: lang === "ne" ? `${t.hero.h1a} ${t.hero.h1b}` : "Broken TV or fridge? We fix it.",
         contactPoint: {
           "@type": "ContactPoint",
           telephone: `+977-${CONTACT.phone}`,

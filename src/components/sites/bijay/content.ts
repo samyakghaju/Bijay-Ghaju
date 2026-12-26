@@ -29,7 +29,7 @@ export const dict = {
     contactBtn: "Contact",
     hero: {
       eyebrow: "20+ years of electronics repair",
-      h1a: "Broken TV, fridge or AC?",
+      h1a: "Broken TV or fridge?",
       h1b: "We fix it.",
       lead: "Bring it to our shop or book a technician to your home. We check it, quote it, then repair it.",
       ticks: ["Price agreed before work starts", "Home visits across Kathmandu, Lalitpur and Bhaktapur"],
@@ -85,7 +85,7 @@ export const dict = {
     proof: [
       ["20+", "years fixing electronics"],
       ["20,000+", "repairs done"],
-      ["15", "kinds of repair"],
+      ["14", "kinds of repair"],
       ["3", "districts: Kathmandu, Lalitpur, Bhaktapur"],
     ],
     about: {
@@ -104,7 +104,7 @@ export const dict = {
       lead: "We come to homes, offices and shops all over Kathmandu, Lalitpur and Bhaktapur. These are some of the places we visit most.",
       more: "…and everywhere else in the district.",
       districts: [
-        ["Kathmandu", "TV, fridge, AC and electrical repair in Kathmandu", "Koteshwor, Baneshwor, Kalanki, Chabahil, Boudha, Maharajgunj, Balaju, Kirtipur, Budhanilkantha, Thamel"],
+        ["Kathmandu", "TV, fridge and electrical repair in Kathmandu", "Koteshwor, Baneshwor, Kalanki, Chabahil, Boudha, Maharajgunj, Balaju, Kirtipur, Budhanilkantha, Thamel"],
         ["Lalitpur", "Electronics and appliance repair in Lalitpur", "Patan, Jawalakhel, Pulchowk, Kupondole, Satdobato, Imadol, Lubhu, Godawari"],
         ["Bhaktapur", "Repairs in Bhaktapur, from our office in Thimi", "Madhyapur Thimi, Lokanthali, Kausaltar, Gatthaghar, Sallaghari, Suryabinayak, Bhaktapur Durbar Square area, Changunarayan"],
       ],
@@ -166,7 +166,7 @@ export const dict = {
     contactBtn: "सम्पर्क",
     hero: {
       eyebrow: "२० वर्षभन्दा बढीको इलेक्ट्रोनिक्स मर्मत",
-      h1a: "टिभी, फ्रिज वा एसी बिग्रियो?",
+      h1a: "टिभी वा फ्रिज बिग्रियो?",
       h1b: "हामी बनाउँछौं।",
       lead: "हाम्रो पसलमा ल्याउनुहोस् वा घरमै प्राविधिक बोलाउनुहोस्। हामी जाँच्छौं, मूल्य बताउँछौं, अनि मर्मत गर्छौं।",
       ticks: ["काम सुरु गर्नुअघि नै मूल्य तय", "काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा"],
@@ -222,7 +222,7 @@ export const dict = {
     proof: [
       ["२०+", "वर्षदेखि इलेक्ट्रोनिक्स मर्मत"],
       ["२०,०००+", "मर्मत सम्पन्न"],
-      ["१५", "प्रकारका मर्मत सेवा"],
+      ["१४", "प्रकारका मर्मत सेवा"],
       ["३", "जिल्ला: काठमाडौं, ललितपुर, भक्तपुर"],
     ],
     about: {
@@ -241,7 +241,7 @@ export const dict = {
       lead: "काठमाडौं, ललितपुर र भक्तपुरभरिका घर, कार्यालय र पसलमा हामी आउँछौं। हामी धेरै जाने केही ठाउँहरू यी हुन्।",
       more: "…र जिल्लाका अन्य सबै ठाउँमा।",
       districts: [
-        ["काठमाडौं", "काठमाडौंमा टिभी, फ्रिज, एसी र बिजुली मर्मत", "कोटेश्वर, बानेश्वर, कलंकी, चाबहिल, बौद्ध, महाराजगन्ज, बालाजु, कीर्तिपुर, बुढानीलकण्ठ, ठमेल"],
+        ["काठमाडौं", "काठमाडौंमा टिभी, फ्रिज र बिजुली मर्मत", "कोटेश्वर, बानेश्वर, कलंकी, चाबहिल, बौद्ध, महाराजगन्ज, बालाजु, कीर्तिपुर, बुढानीलकण्ठ, ठमेल"],
         ["ललितपुर", "ललितपुरमा इलेक्ट्रोनिक्स र घरायसी उपकरण मर्मत", "पाटन, जावलाखेल, पुल्चोक, कुपण्डोल, सातदोबाटो, इमाडोल, लुभु, गोदावरी"],
         ["भक्तपुर", "थिमिस्थित कार्यालयबाट भक्तपुरभरि मर्मत", "मध्यपुर थिमि, लोकन्थली, कौशलटार, गट्ठाघर, सल्लाघारी, सूर्यविनायक, भक्तपुर दरबार क्षेत्र, चाँगुनारायण"],
       ],
@@ -302,7 +302,6 @@ export type Repair = { id: string; group: "home" | "gadgets" | "electrical"; en:
 export const repairs: readonly Repair[] = [
   { id: "washing", group: "home", en: ["Washing machine", "Not spinning, not draining, leaking, noisy drum"], ne: ["वासिङ मेसिन", "घुम्दैन, पानी निस्कँदैन, चुहिन्छ, आवाज आउँछ"], photo: "/sites/bijay/repairs/washing.webp" },
   { id: "fridge", group: "home", en: ["Fridge", "Not cooling, ice build-up, gas refill, leaking"], ne: ["फ्रिज", "चिसो हुँदैन, बरफ जम्छ, ग्यास भर्ने, चुहिन्छ"], photo: "/sites/bijay/repairs/fridge.webp" },
-  { id: "ac", group: "home", en: ["AC", "Servicing, gas refill, water leaks, not cooling"], ne: ["एसी", "सर्भिसिङ, ग्यास भर्ने, पानी चुहिने, चिसो नहुने"], photo: "/sites/bijay/repairs/ac.webp" },
   { id: "oven", group: "home", en: ["Oven and microwave", "Not heating, sparking, buttons or timer dead"], ne: ["ओभन र माइक्रोवेभ", "तातो हुँदैन, स्पार्क गर्छ, बटन वा टाइमर चल्दैन"], photo: "/sites/bijay/repairs/oven.webp" },
   { id: "geyser", group: "home", en: ["Geyser and water heater", "No hot water, tripping, leaking tank"], ne: ["गिजर र वाटर हिटर", "तातो पानी आउँदैन, ट्रिप हुन्छ, ट्याङ्की चुहिन्छ"], photo: "/sites/bijay/repairs/geyser.webp" },
   { id: "pump", group: "home", en: ["Water pump and motor", "Won't start, weak pressure, overheating"], ne: ["पानी तान्ने मोटर", "चल्दैन, प्रेसर कम छ, धेरै तात्छ"], photo: "/sites/bijay/repairs/pump.webp" },

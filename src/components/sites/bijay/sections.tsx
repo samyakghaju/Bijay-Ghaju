@@ -9,7 +9,6 @@ import { CONTACT, repairs, requestBooking, reviews, useLang } from "./i18n";
 const ICONS: Record<string, ReactNode> = {
   washing: <><rect x="4" y="2" width="16" height="20" rx="2" /><circle cx="12" cy="13" r="5" /><path d="M8 6h.01M11 6h.01" /></>,
   fridge: <><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M6 10h12M9 5v2M9 13v3" /></>,
-  ac: <><rect x="2" y="4" width="20" height="9" rx="2" /><path d="M6 10h12M7 17l-1 3M12 17v3M17 17l1 3" /></>,
   oven: <><rect x="2" y="5" width="20" height="14" rx="2" /><rect x="5" y="8" width="10" height="8" rx="1" /><path d="M18 9h.01M18 12h.01M18 15h.01" /></>,
   geyser: <><path d="M8 6a4 4 0 0 1 8 0v10a4 4 0 0 1-8 0z" /><path d="M12 20v2M10 9h4M12 9v4" /></>,
   pump: <><circle cx="9" cy="14" r="6" /><path d="M15 14h6M18 11v6M9 8V4h4" /><circle cx="9" cy="14" r="2" /></>,
