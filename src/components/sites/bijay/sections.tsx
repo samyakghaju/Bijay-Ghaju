@@ -250,7 +250,7 @@ export function Contact() {
     [t.contact.whatsapp, <a key="w" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer">{t.contact.chat}</a>],
     [t.contact.areas, CONTACT.areas[lang]],
     [t.contact.hours, CONTACT.hours[lang]],
-    [t.contact.office, <>{CONTACT.office[lang]}<a className="contact__map" href={CONTACT.officeMap} target="_blank" rel="noopener noreferrer">{t.contact.map}</a></>],
+    [t.contact.office, <>{CONTACT.office[lang]}<span className="contact__note">{t.contact.officeNote}</span><a className="contact__map" href={CONTACT.officeMap} target="_blank" rel="noopener noreferrer">{t.contact.map}</a></>],
   ];
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-h">

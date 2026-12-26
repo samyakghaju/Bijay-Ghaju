@@ -76,8 +76,7 @@ export function bijayJsonLd(lang: Lang) {
         logo: `${SITE_URL}/sites/bijay/mascot.png`,
         image: `${SITE_URL}/sites/bijay/og.jpg`,
         telephone: `+977-${CONTACT.phone}`,
-        address: { "@type": "PostalAddress", streetAddress: "Himchuli Academy", addressLocality: "Madhyapur Thimi", addressRegion: "Bhaktapur", addressCountry: "NP" },
-        geo: { "@type": "GeoCoordinates", ...CONTACT.geo },
+        address: { "@type": "PostalAddress", streetAddress: "Near Himchuli Academy", addressLocality: "Madhyapur Thimi", addressRegion: "Bhaktapur", addressCountry: "NP" },
         hasMap: CONTACT.officeMap,
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
