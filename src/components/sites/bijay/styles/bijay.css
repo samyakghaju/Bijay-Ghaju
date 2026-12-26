@@ -405,7 +405,7 @@
 .rd .flow h3 { font-size: var(--text-lg); }
 .rd .flow p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
 
-/* contact: the mascot, large, on the brand blue */
+/* contact: Bijay on the phone, beside the ways to reach him */
 .rd .contact__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
 .rd .contact h2 { font-size: var(--text-section); }
 .rd .contact .lead { margin-top: var(--space-md); max-width: 40ch; }
@@ -416,11 +416,10 @@
 .rd .contact__list > div:last-child { grid-column: 1 / -1; }
 .rd .contact__map { display: inline-flex; align-items: center; min-height: 44px; margin-left: var(--space-sm); font-size: var(--text-sm); font-weight: 700; color: var(--color-brand) !important; }
 .rd .rcard--photo { padding-top: 0; overflow: hidden; }
-.rd .rcard__pic { display: block; margin: 0 calc(-1 * var(--space-md)) var(--space-xs); aspect-ratio: 4 / 3; background: var(--color-paper-2); }
+.rd .rcard__pic { display: block; margin: 0 calc(-1 * var(--space-md)) var(--space-xs); aspect-ratio: 1 / 1; background: var(--color-paper-2); }
 .rd .rcard__pic img { width: 100%; height: 100%; object-fit: cover; }
-.rd .contact__card { display: grid; justify-items: center; align-content: center; gap: var(--space-xl); aspect-ratio: 1 / 1; max-height: 520px; padding: var(--space-2xl); border-radius: 28px; background: radial-gradient(120% 90% at 50% 20%, oklch(55% 0.26 264) 0%, var(--color-brand) 45%, oklch(38% 0.2 264) 100%); }
-.rd .contact__mascot { width: min(56%, 240px); height: auto; filter: drop-shadow(0 18px 30px oklch(20% 0.1 264 / 0.45)); }
-.rd .contact__word { width: min(60%, 260px); height: auto; }
+.rd .contact__photo { aspect-ratio: 1 / 1; max-width: 520px; border-radius: 28px; overflow: hidden; background: var(--color-paper-2); }
+.rd .contact__photo img { width: 100%; height: 100%; object-fit: cover; }
 
 /* footer */
 .rd .foot__cols--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
@@ -439,7 +438,6 @@
   .rd .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rd .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
   .rd .contact__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
-  .rd .contact__card { aspect-ratio: auto; padding: var(--space-2xl) var(--space-lg); }
 }
 @media (max-width: 40rem) {
   .rd .nav__lang { padding: 0 var(--space-sm); }
@@ -447,8 +445,11 @@
   .rd .rgrid { grid-template-columns: minmax(0, 1fr); }
   .rd .rcard { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--space-md); align-items: start; }
   .rd .rcard__icon { grid-row: span 3; margin: 0; }
-  .rd .rcard--photo { grid-template-columns: 96px minmax(0, 1fr); padding: 0 var(--space-md) 0 0; }
-  .rd .rcard__pic { grid-row: span 3; margin: 0; height: 100%; aspect-ratio: auto; }
+  .rd .rcard--photo { grid-template-columns: 112px minmax(0, 1fr); padding: 0 var(--space-md) 0 0; }
+  .rd .rcard__pic { grid-row: span 3; position: relative; margin: 0; min-height: 100%; }
+  .rd .rcard--photo .rcard__name { padding-top: var(--space-md); }
+  .rd .rcard--photo .rcard__line { padding-bottom: var(--space-md); }
+  .rd .rcard__pic img { position: absolute; inset: 0; }
   .rd .rcard__go { display: none; }
   .rd .flow { grid-template-columns: minmax(0, 1fr); }
   .rd .contact__list { grid-template-columns: minmax(0, 1fr); }
@@ -493,6 +494,14 @@
 .rd .book--done h3 { font-size: var(--text-xl); }
 .rd .book--done a { color: var(--color-brand); font-weight: 700; }
 .rd .book__check { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-field); color: var(--color-accent); }
+
+/* customer reviews: as many columns as fit */
+.rd .reviews h2 { font-size: var(--text-section); }
+.rd .reviews__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-md); margin: var(--space-xl) 0 var(--space-lg); padding: 0; list-style: none; }
+.rd .reviews__list figure { display: grid; align-content: space-between; gap: var(--space-lg); height: 100%; margin: 0; padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.rd .reviews__list blockquote { margin: 0; line-height: 1.55; }
+.rd .reviews__list figcaption { display: grid; font-size: var(--text-sm); color: var(--color-ink-2); }
+.rd .reviews__list b { font-size: var(--text-md); color: var(--color-ink); }
 
 /* ---------- about: 20 years ---------- */
 .rd .about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }

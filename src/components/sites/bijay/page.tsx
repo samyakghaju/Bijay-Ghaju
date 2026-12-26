@@ -10,7 +10,7 @@ import { Header } from "./header";
 import { BookRepair, Hero } from "./hero";
 import type { Lang } from "./content";
 import { LangProvider } from "./i18n";
-import { About, Areas, Contact, Faq, Footer, HowItWorks, Proof, Repairs, WhatsApp } from "./sections";
+import { About, Areas, Contact, Faq, Footer, HowItWorks, Proof, Repairs, Testimonials, WhatsApp } from "./sections";
 import { bijayJsonLd } from "./seo";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--ss2-sans", display: "swap" });
@@ -32,6 +32,7 @@ export function BijayPage({ lang }: { lang: Lang }) {
         <Repairs />
         <HowItWorks />
         <About />
+        <Testimonials />
         <Faq />
         <Areas />
         <Contact />

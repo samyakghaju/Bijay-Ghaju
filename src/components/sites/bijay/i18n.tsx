@@ -4,7 +4,7 @@ import { createContext, useContext, type ReactNode } from "react";
 
 import { dict, type Dict, type Lang } from "./content";
 
-export { CONTACT, dict, repairs, type Dict, type Lang, type Repair } from "./content";
+export { CONTACT, dict, repairs, reviews, type Dict, type Lang, type Repair, type Review } from "./content";
 type Ctx = { lang: Lang; t: Dict };
 
 const LangContext = createContext<Ctx | null>(null);

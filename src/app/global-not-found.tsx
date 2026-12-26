@@ -2,7 +2,7 @@ import "./globals.css";
 
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Page not found · Bijay Electronics", robots: { index: false } };
+export const metadata: Metadata = { title: "Page not found · Bijay Electronics", icons: { icon: "/sites/bijay/favicon.png" }, robots: { index: false } };
 
 /** The 404 for the whole site (it has two root layouts, English and Nepali, so no single layout can hold it). */
 export default function GlobalNotFound() {

@@ -86,7 +86,7 @@ export const dict = {
     proof: [
       ["20+", "years fixing electronics"],
       ["20,000+", "repairs done"],
-      ["18", "kinds of repair"],
+      ["15", "kinds of repair"],
       ["3", "districts: Kathmandu, Lalitpur, Bhaktapur"],
     ],
     about: {
@@ -122,6 +122,7 @@ export const dict = {
         ["When are you open?", "From 7 AM to 8 PM. Call 9840051000 or send a WhatsApp message any time and we'll reply in opening hours."],
       ],
     },
+    reviews: { h2: "What customers say" },
     how: {
       h2: "How a repair works",
       lead: "No guessing about the cost. You say yes to the price before we start.",
@@ -142,6 +143,7 @@ export const dict = {
       hours: "Opening hours",
       map: "Open in Google Maps",
       chat: "Chat on WhatsApp",
+      photo: "Bijay on the phone",
     },
     foot: {
       statement: "Electronics and electrical repair, at our shop or at your home.",
@@ -220,7 +222,7 @@ export const dict = {
     proof: [
       ["२०+", "वर्षदेखि इलेक्ट्रोनिक्स मर्मत"],
       ["२०,०००+", "मर्मत सम्पन्न"],
-      ["१८", "प्रकारका मर्मत सेवा"],
+      ["१५", "प्रकारका मर्मत सेवा"],
       ["३", "जिल्ला: काठमाडौं, ललितपुर, भक्तपुर"],
     ],
     about: {
@@ -256,6 +258,7 @@ export const dict = {
         ["कति बजे खुल्छ?", "बिहान ७ बजेदेखि बेलुका ८ बजेसम्म। जुनसुकै बेला 9840051000 मा फोन वा ह्वाट्सएप गर्नुहोस्, खुल्ने समयमा जवाफ दिन्छौं।"],
       ],
     },
+    reviews: { h2: "ग्राहकहरू के भन्छन्" },
     how: {
       h2: "मर्मत कसरी हुन्छ",
       lead: "खर्चबारे अन्दाज गर्नु पर्दैन। काम सुरु गर्नुअघि तपाईंले मूल्य स्वीकार गर्नुहुन्छ।",
@@ -276,6 +279,7 @@ export const dict = {
       hours: "खुल्ने समय",
       map: "गुगल म्यापमा हेर्नुहोस्",
       chat: "ह्वाट्सएपमा कुरा गर्नुहोस्",
+      photo: "फोनमा कुरा गर्दै बिजय",
     },
     foot: {
       statement: "इलेक्ट्रोनिक्स र बिजुली मर्मत, हाम्रो पसलमा वा तपाईंको घरमै।",
@@ -290,29 +294,40 @@ export const dict = {
 /**
  * The repairs, grouped. Names and lines in both languages; icons live with the Repairs section.
  * To show a photo on a card instead of its icon, put the file in public/sites/bijay/repairs/ and set
- * photo, e.g. photo: "/sites/bijay/repairs/washing.jpg" (a 4:3 picture, at least 800px wide, works best).
+ * photo, e.g. photo: "/sites/bijay/repairs/washing.webp" (a square picture, 800px wide, works best).
  */
 export type Repair = { id: string; group: "home" | "gadgets" | "electrical"; en: readonly [string, string]; ne: readonly [string, string]; photo?: string };
 
 export const repairs: readonly Repair[] = [
-  { id: "washing", group: "home", en: ["Washing machine", "Not spinning, not draining, leaking, noisy drum"], ne: ["वासिङ मेसिन", "घुम्दैन, पानी निस्कँदैन, चुहिन्छ, आवाज आउँछ"] },
-  { id: "fridge", group: "home", en: ["Fridge", "Not cooling, ice build-up, gas refill, leaking"], ne: ["फ्रिज", "चिसो हुँदैन, बरफ जम्छ, ग्यास भर्ने, चुहिन्छ"] },
-  { id: "ac", group: "home", en: ["AC", "Servicing, gas refill, water leaks, not cooling"], ne: ["एसी", "सर्भिसिङ, ग्यास भर्ने, पानी चुहिने, चिसो नहुने"] },
-  { id: "oven", group: "home", en: ["Oven and microwave", "Not heating, sparking, buttons or timer dead"], ne: ["ओभन र माइक्रोवेभ", "तातो हुँदैन, स्पार्क गर्छ, बटन वा टाइमर चल्दैन"] },
-  { id: "geyser", group: "home", en: ["Geyser and water heater", "No hot water, tripping, leaking tank"], ne: ["गिजर र वाटर हिटर", "तातो पानी आउँदैन, ट्रिप हुन्छ, ट्याङ्की चुहिन्छ"] },
-  { id: "pump", group: "home", en: ["Water pump and motor", "Won't start, weak pressure, overheating"], ne: ["पानी तान्ने मोटर", "चल्दैन, प्रेसर कम छ, धेरै तात्छ"] },
-  { id: "tv", group: "gadgets", en: ["TV", "No picture, no sound, broken screen, power faults"], ne: ["टिभी", "तस्बिर आउँदैन, आवाज आउँदैन, स्क्रिन फुटेको, पावरको समस्या"] },
-  { id: "phone", group: "gadgets", en: ["Mobile phone", "Screen, battery, charging port, water damage"], ne: ["मोबाइल फोन", "स्क्रिन, ब्याट्री, चार्जिङ पोर्ट, पानी पसेको"] },
-  { id: "laptop", group: "gadgets", en: ["Laptop and computer", "Won't start, slow, screen, keyboard, battery"], ne: ["ल्यापटप र कम्प्युटर", "खुल्दैन, ढिलो चल्छ, स्क्रिन, किबोर्ड, ब्याट्री"] },
-  { id: "inverter", group: "gadgets", en: ["Inverter, UPS and battery", "Not charging, short backup, battery change"], ne: ["इन्भर्टर, युपिएस र ब्याट्री", "चार्ज हुँदैन, ब्याकअप छोटो, ब्याट्री फेर्ने"] },
-  { id: "sound", group: "gadgets", en: ["Speaker and home theatre", "No sound, crackling, amplifier faults"], ne: ["स्पिकर र होम थियेटर", "आवाज आउँदैन, खरखर गर्छ, एम्प्लिफायरको समस्या"] },
-  { id: "cctv", group: "gadgets", en: ["CCTV cameras", "Camera installation, DVR setup, no signal, repairs"], ne: ["सीसीटीभी क्यामेरा", "क्यामेरा जडान, डीभीआर सेटअप, सिग्नल नआउने, मर्मत"] },
-  { id: "lights", group: "electrical", en: ["Lights and fittings", "Flickering or dead lights, new LED fittings"], ne: ["बत्ती र फिटिङ", "झिलिमिली वा नबल्ने बत्ती, नयाँ एलईडी जडान"] },
-  { id: "wiring", group: "electrical", en: ["Wiring and switchboards", "Short circuits, sockets, MCB and DB boards"], ne: ["वायरिङ र स्विचबोर्ड", "सर्ट सर्किट, सकेट, एमसीबी र डीबी बोर्ड"] },
-  { id: "fan", group: "electrical", en: ["Fans", "Ceiling, table and exhaust fans that are slow, noisy or stuck"], ne: ["पंखा", "ढिलो, आवाज आउने वा नघुम्ने सिलिङ, टेबल र एग्जस्ट पंखा"] },
-  { id: "voltage", group: "electrical", en: ["Earthing and voltage problems", "Low voltage, shocks from appliances, stabilizer setup"], ne: ["अर्थिङ र भोल्टेज समस्या", "कम भोल्टेज, उपकरणबाट करेन्ट लाग्ने, स्टेबिलाइजर जडान"] },
-  { id: "doorbell", group: "electrical", en: ["Doorbells and intercoms", "Not ringing, new installation, wiring faults"], ne: ["डोरबेल र इन्टरकम", "नबज्ने, नयाँ जडान, वायरिङको समस्या"] },
-  { id: "install", group: "electrical", en: ["Installation", "TV wall mounts, geysers, fans and lights fitted safely"], ne: ["जडान सेवा", "टिभी भित्तामा राख्ने, गिजर, पंखा र बत्ती सुरक्षित जडान"] },
+  { id: "washing", group: "home", en: ["Washing machine", "Not spinning, not draining, leaking, noisy drum"], ne: ["वासिङ मेसिन", "घुम्दैन, पानी निस्कँदैन, चुहिन्छ, आवाज आउँछ"], photo: "/sites/bijay/repairs/washing.webp" },
+  { id: "fridge", group: "home", en: ["Fridge", "Not cooling, ice build-up, gas refill, leaking"], ne: ["फ्रिज", "चिसो हुँदैन, बरफ जम्छ, ग्यास भर्ने, चुहिन्छ"], photo: "/sites/bijay/repairs/fridge.webp" },
+  { id: "ac", group: "home", en: ["AC", "Servicing, gas refill, water leaks, not cooling"], ne: ["एसी", "सर्भिसिङ, ग्यास भर्ने, पानी चुहिने, चिसो नहुने"], photo: "/sites/bijay/repairs/ac.webp" },
+  { id: "oven", group: "home", en: ["Oven and microwave", "Not heating, sparking, buttons or timer dead"], ne: ["ओभन र माइक्रोवेभ", "तातो हुँदैन, स्पार्क गर्छ, बटन वा टाइमर चल्दैन"], photo: "/sites/bijay/repairs/oven.webp" },
+  { id: "geyser", group: "home", en: ["Geyser and water heater", "No hot water, tripping, leaking tank"], ne: ["गिजर र वाटर हिटर", "तातो पानी आउँदैन, ट्रिप हुन्छ, ट्याङ्की चुहिन्छ"], photo: "/sites/bijay/repairs/geyser.webp" },
+  { id: "pump", group: "home", en: ["Water pump and motor", "Won't start, weak pressure, overheating"], ne: ["पानी तान्ने मोटर", "चल्दैन, प्रेसर कम छ, धेरै तात्छ"], photo: "/sites/bijay/repairs/pump.webp" },
+  { id: "tv", group: "gadgets", en: ["TV", "No picture, no sound, broken screen, power faults"], ne: ["टिभी", "तस्बिर आउँदैन, आवाज आउँदैन, स्क्रिन फुटेको, पावरको समस्या"], photo: "/sites/bijay/repairs/tv.webp" },
+  { id: "phone", group: "gadgets", en: ["Mobile phone", "Screen, battery, charging port, water damage"], ne: ["मोबाइल फोन", "स्क्रिन, ब्याट्री, चार्जिङ पोर्ट, पानी पसेको"], photo: "/sites/bijay/repairs/phone.webp" },
+  { id: "laptop", group: "gadgets", en: ["Laptop and computer", "Won't start, slow, screen, keyboard, battery"], ne: ["ल्यापटप र कम्प्युटर", "खुल्दैन, ढिलो चल्छ, स्क्रिन, किबोर्ड, ब्याट्री"], photo: "/sites/bijay/repairs/laptop.webp" },
+  { id: "inverter", group: "gadgets", en: ["Inverter, UPS and battery", "Not charging, short backup, battery change"], ne: ["इन्भर्टर, युपिएस र ब्याट्री", "चार्ज हुँदैन, ब्याकअप छोटो, ब्याट्री फेर्ने"], photo: "/sites/bijay/repairs/inverter.webp" },
+  { id: "sound", group: "gadgets", en: ["Speaker and home theatre", "No sound, crackling, amplifier faults"], ne: ["स्पिकर र होम थियेटर", "आवाज आउँदैन, खरखर गर्छ, एम्प्लिफायरको समस्या"], photo: "/sites/bijay/repairs/sound.webp" },
+  { id: "cctv", group: "gadgets", en: ["CCTV cameras", "Camera installation, DVR setup, no signal, repairs"], ne: ["सीसीटीभी क्यामेरा", "क्यामेरा जडान, डीभीआर सेटअप, सिग्नल नआउने, मर्मत"], photo: "/sites/bijay/repairs/cctv.webp" },
+  { id: "wiring", group: "electrical", en: ["Wiring and switchboards", "Short circuits, sockets, MCB and DB boards"], ne: ["वायरिङ र स्विचबोर्ड", "सर्ट सर्किट, सकेट, एमसीबी र डीबी बोर्ड"], photo: "/sites/bijay/repairs/wiring.webp" },
+  { id: "voltage", group: "electrical", en: ["Earthing and voltage problems", "Low voltage, shocks from appliances, stabilizer setup"], ne: ["अर्थिङ र भोल्टेज समस्या", "कम भोल्टेज, उपकरणबाट करेन्ट लाग्ने, स्टेबिलाइजर जडान"], photo: "/sites/bijay/repairs/voltage.webp" },
+  { id: "install", group: "electrical", en: ["Installation", "TV wall mounts, geysers and stabilizers fitted safely"], ne: ["जडान सेवा", "टिभी भित्तामा राख्ने, गिजर र स्टेबिलाइजरको सुरक्षित जडान"], photo: "/sites/bijay/repairs/install.webp" },
 ] as const;
+
+/**
+ * Customer reviews, in the customer's own words and language. Real customers only, with their permission: never
+ * written by us, family or staff. The section stays off the page until there is at least one. For example:
+ *   { name: "Customer's name", place: "Thimi", job: "tv", text: "What they wrote", lang: "en" }
+ */
+export type Review = { name: string; place?: string; job?: string; text: string; lang: Lang };
+
+export const reviews: readonly Review[] = [
+  { name: "Binay Pathak", job: "washing", text: "My Washing Machine stopped working, and he fixed it in an hour. It has worked well since then", lang: "en" },
+  { name: "Nishanta Kayastha", text: "He explained the problem clearly and told me the price before starting. I paid good amount, with no hidden charges.", lang: "en" },
+  { name: "Jaya Dhungana", text: "I called on Monday, and he arrived quick. He was polite and cleaned up after the work.", lang: "en" },
+  { name: "Amira Nakarmi", job: "washing", text: "Washing machine problem kept coming back until he found the real cause. I'd call him again.", lang: "en" },
+];
 
 export type Dict = (typeof dict)["en"];

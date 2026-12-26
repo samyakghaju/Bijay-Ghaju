@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 import { PhoneIcon } from "./hero";
-import { CONTACT, repairs, requestBooking, useLang } from "./i18n";
+import { CONTACT, repairs, requestBooking, reviews, useLang } from "./i18n";
 
 /* line icons, 24px grid, drawn in currentColor */
 const ICONS: Record<string, ReactNode> = {
@@ -18,11 +18,8 @@ const ICONS: Record<string, ReactNode> = {
   laptop: <><rect x="4" y="4" width="16" height="11" rx="1.5" /><path d="M2 19h20" /></>,
   inverter: <><rect x="3" y="7" width="16" height="10" rx="2" /><path d="M21 11v2M11.5 9l-2 3h3l-2 3" /></>,
   sound: <><rect x="6" y="2" width="12" height="20" rx="2" /><circle cx="12" cy="14" r="4" /><circle cx="12" cy="7" r="1.5" /></>,
-  lights: <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z" /></>,
   wiring: <><path d="M9 2v6M15 2v6M12 18v4" /><path d="M6 8h12v4a6 6 0 0 1-12 0z" /></>,
-  fan: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2" /><path d="M12 3v7M4.2 16.5l6-3.5M19.8 16.5l-6-3.5" /></>,
   voltage: <><path d="M12 3v8M7 11h10M8.5 14h7M10.5 17h3" /><path d="M3 21h18" /></>,
-  doorbell: <><rect x="7" y="2" width="10" height="20" rx="3" /><circle cx="12" cy="14" r="3" /><path d="M10 6h4" /></>,
   install: <><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z" /></>,
   cctv: <><path d="M3 7l14-3 2 6-14 3z" /><path d="M7 12l1 4h4M3 21h4v-5" /></>,
 };
@@ -72,7 +69,7 @@ export function Repairs() {
                       {r.photo ? (
                         <span className="rcard__pic" aria-hidden="true">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={r.photo} alt="" width={800} height={600} loading="lazy" />
+                          <img src={r.photo} alt="" width={800} height={800} loading="lazy" />
                         </span>
                       ) : (
                         <span className="rcard__icon" aria-hidden="true">
@@ -142,6 +139,32 @@ export function About() {
             ))}
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Real customer reviews from content.ts; nothing shows until there is one. */
+export function Testimonials() {
+  const { t, lang } = useLang();
+  if (!reviews.length) return null;
+  return (
+    <section className="section reviews" aria-labelledby="reviews-h">
+      <div className="container">
+        <h2 id="reviews-h">{t.reviews.h2}</h2>
+        <ul className="reviews__list">
+          {reviews.map((r) => (
+            <li key={r.name + r.text}>
+              <figure>
+                <blockquote lang={r.lang}>{r.text}</blockquote>
+                <figcaption>
+                  <b>{r.name}</b>
+                  {(r.job || r.place) && <span>{[repairs.find((x) => x.id === r.job)?.[lang][0], r.place].filter(Boolean).join(" · ")}</span>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -248,11 +271,9 @@ export function Contact() {
             <a className="btn btn--secondary" href={`tel:${CONTACT.phone}`}><PhoneIcon />{t.call} {CONTACT.phone}</a>
           </div>
         </div>
-        <div className="contact__card" aria-hidden="true">
+        <div className="contact__photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="contact__mascot" src="/sites/bijay/mascot.webp" alt="" width={256} height={243} loading="lazy" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="contact__word" src="/sites/bijay/wordmark-white.webp" alt="" width={640} height={121} loading="lazy" />
+          <img src="/sites/bijay/contact-bijay.webp" alt={t.contact.photo} width={1040} height={1040} loading="lazy" />
         </div>
       </div>
     </section>
