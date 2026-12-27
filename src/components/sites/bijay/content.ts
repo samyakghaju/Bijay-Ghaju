@@ -28,7 +28,7 @@ export const dict = {
     call: "Call us",
     contactBtn: "Contact",
     hero: {
-      eyebrow: "20+ years of electronics repair",
+      eyebrow: "20+ years of TV, fridge and washing machine repair",
       h1a: "Broken TV or fridge?",
       h1b: "We fix it.",
       lead: "Bring it to our shop or book a technician to your home. We check it, quote it, then repair it.",
@@ -82,6 +82,7 @@ export const dict = {
       missing: "Don't see your device?",
       missingAsk: "Ask us",
     },
+    service: { crumbs: "You are here", home: "Home", first: "Check first:", more: "Something else broken?", all: "All repairs", guides: "Common problems and what to check first:" },
     proof: [
       ["20+", "years fixing electronics"],
       ["20,000+", "repairs done"],
@@ -165,7 +166,7 @@ export const dict = {
     call: "फोन गर्नुहोस्",
     contactBtn: "सम्पर्क",
     hero: {
-      eyebrow: "२० वर्षभन्दा बढीको इलेक्ट्रोनिक्स मर्मत",
+      eyebrow: "२० वर्षभन्दा बढी टिभी, फ्रिज र वासिङ मेसिन मर्मत",
       h1a: "टिभी वा फ्रिज बिग्रियो?",
       h1b: "हामी बनाउँछौं।",
       lead: "हाम्रो पसलमा ल्याउनुहोस् वा घरमै प्राविधिक बोलाउनुहोस्। हामी जाँच्छौं, मूल्य बताउँछौं, अनि मर्मत गर्छौं।",
@@ -219,6 +220,7 @@ export const dict = {
       missing: "तपाईंको उपकरण यहाँ छैन?",
       missingAsk: "हामीलाई सोध्नुहोस्",
     },
+    service: { crumbs: "तपाईं यहाँ हुनुहुन्छ", home: "गृहपृष्ठ", first: "पहिले जाँच्नुहोस्:", more: "अरू केही बिग्रियो?", all: "सबै मर्मत सेवा", guides: "सामान्य समस्या र पहिले के जाँच्ने:" },
     proof: [
       ["२०+", "वर्षदेखि इलेक्ट्रोनिक्स मर्मत"],
       ["२०,०००+", "मर्मत सम्पन्न"],
@@ -314,6 +316,13 @@ export const repairs: readonly Repair[] = [
   { id: "wiring", group: "electrical", en: ["Wiring and switchboards", "Short circuits, sockets, MCB and DB boards"], ne: ["वायरिङ र स्विचबोर्ड", "सर्ट सर्किट, सकेट, एमसीबी र डीबी बोर्ड"], photo: "/sites/bijay/repairs/wiring.webp" },
   { id: "voltage", group: "electrical", en: ["Earthing and voltage problems", "Low voltage, shocks from appliances, stabilizer setup"], ne: ["अर्थिङ र भोल्टेज समस्या", "कम भोल्टेज, उपकरणबाट करेन्ट लाग्ने, स्टेबिलाइजर जडान"], photo: "/sites/bijay/repairs/voltage.webp" },
   { id: "install", group: "electrical", en: ["Installation", "TV wall mounts, geysers and stabilizers fitted safely"], ne: ["जडान सेवा", "टिभी भित्तामा राख्ने, गिजर र स्टेबिलाइजरको सुरक्षित जडान"], photo: "/sites/bijay/repairs/install.webp" },
+] as const;
+
+/** Repairs with a page of their own (its text is in services.ts), for the links in the footer and the repairs list. */
+export const repairPages = [
+  { slug: "tv-repair", en: "TV repair", ne: "टिभी मर्मत" },
+  { slug: "fridge-repair", en: "Fridge repair", ne: "फ्रिज मर्मत" },
+  { slug: "washing-machine-repair", en: "Washing machine repair", ne: "वासिङ मेसिन मर्मत" },
 ] as const;
 
 /**

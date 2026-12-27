@@ -4,15 +4,19 @@ import { createContext, useContext, type ReactNode } from "react";
 
 import { dict, type Dict, type Lang } from "./content";
 
-export { CONTACT, dict, repairs, reviews, type Dict, type Lang, type Repair, type Review } from "./content";
-type Ctx = { lang: Lang; t: Dict };
+export { CONTACT, dict, repairPages, repairs, reviews, type Dict, type Lang, type Repair, type Review } from "./content";
+type Ctx = { lang: Lang; t: Dict; slug?: string; at: (id: string) => string };
+
+/** Sections only the home page has: from a repair page, links to them go through the home page. */
+const homeOnly = ["repairs", "about"];
 
 const LangContext = createContext<Ctx | null>(null);
 
 /** The page language comes from the address: "/" is English, "/ne" is Nepali, each its own indexable page. */
-export function LangProvider({ lang, className, children }: { lang: Lang; className: string; children: ReactNode }) {
+export function LangProvider({ lang, slug, className, children }: { lang: Lang; slug?: string; className: string; children: ReactNode }) {
+  const at = (id: string) => (slug && homeOnly.includes(id) ? `${lang === "ne" ? "/ne" : "/"}#${id}` : `#${id}`);
   return (
-    <LangContext.Provider value={{ lang, t: dict[lang] }}>
+    <LangContext.Provider value={{ lang, t: dict[lang], slug, at }}>
       <div className={className} id="top" lang={lang} data-lang={lang}>
         {children}
       </div>

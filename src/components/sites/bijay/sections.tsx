@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 import { PhoneIcon } from "./hero";
-import { CONTACT, repairs, requestBooking, reviews, useLang } from "./i18n";
+import { CONTACT, repairPages, repairs, requestBooking, reviews, useLang } from "./i18n";
 
 /* line icons, 24px grid, drawn in currentColor */
 const ICONS: Record<string, ReactNode> = {
@@ -88,6 +88,15 @@ export function Repairs() {
           </div>
         ))}
 
+        <div className="repairs__guides">
+          <p>{t.service.guides}</p>
+          <ul className="svc-links">
+            {repairPages.map((p) => (
+              <li key={p.slug}><a href={lang === "ne" ? `/ne/${p.slug}` : `/${p.slug}`}>{p[lang]}</a></li>
+            ))}
+          </ul>
+        </div>
+
         <p className="repairs__missing">
           {t.repairs.missing} <a className="link" href="#book">{t.repairs.missingAsk}</a>
         </p>
@@ -144,15 +153,18 @@ export function About() {
 }
 
 /** Real customer reviews from content.ts; nothing shows until there is one. */
-export function Testimonials() {
+export function Testimonials({ job }: { job?: string }) {
   const { t, lang } = useLang();
-  if (!reviews.length) return null;
+  // a repair page shows that repair's reviews, or the ones that name no repair
+  const own = reviews.filter((r) => r.job === job);
+  const shown = !job ? reviews : own.length ? own : reviews.filter((r) => !r.job);
+  if (!shown.length) return null;
   return (
     <section className="section reviews" aria-labelledby="reviews-h">
       <div className="container">
         <h2 id="reviews-h">{t.reviews.h2}</h2>
         <ul className="reviews__list">
-          {reviews.map((r) => (
+          {shown.map((r) => (
             <li key={r.name + r.text}>
               <figure>
                 <blockquote lang={r.lang}>{r.text}</blockquote>
@@ -169,14 +181,14 @@ export function Testimonials() {
   );
 }
 
-export function Faq() {
+export function Faq({ items }: { items?: readonly (readonly string[])[] }) {
   const { t } = useLang();
   return (
     <section className="section faq" id="faq" aria-labelledby="faq-h">
       <div className="container faq__grid">
         <h2 id="faq-h">{t.faq.h2}</h2>
         <div className="faq__list">
-          {t.faq.items.map(([q, ans], i) => (
+          {(items ?? t.faq.items).map(([q, ans], i) => (
             <details key={q} open={i === 0}>
               <summary>
                 {q}
@@ -280,24 +292,32 @@ export function Contact() {
 }
 
 export function Footer() {
-  const { t, lang } = useLang();
+  const { t, lang, at } = useLang();
   return (
     <footer className="foot">
       <div className="container">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="foot__logo" src="/sites/bijay/wordmark-white.webp" alt="Bijay Electronics" width={640} height={121} loading="lazy" />
         <p className="foot__statement">{t.foot.statement}</p>
-        <div className="foot__cols foot__cols--two">
+        <div className="foot__cols foot__cols--three">
           <nav aria-labelledby="f-links">
             <h3 id="f-links">{t.foot.links}</h3>
             <ul>
-              <li><a href="#repairs">{t.nav.repairs}</a></li>
+              <li><a href={at("repairs")}>{t.nav.repairs}</a></li>
               <li><a href="#how">{t.nav.how}</a></li>
-              <li><a href="#about">{t.nav.about}</a></li>
+              <li><a href={at("about")}>{t.nav.about}</a></li>
               <li><a href="#faq">{t.nav.faq}</a></li>
               <li><a href="#areas">{t.nav.areas}</a></li>
               <li><a href="#book">{t.book}</a></li>
               <li><a href="#contact">{t.nav.contact}</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="f-repairs">
+            <h3 id="f-repairs">{t.nav.repairs}</h3>
+            <ul>
+              {repairPages.map((p) => (
+                <li key={p.slug}><a href={lang === "ne" ? `/ne/${p.slug}` : `/${p.slug}`}>{p[lang]}</a></li>
+              ))}
             </ul>
           </nav>
           <div>

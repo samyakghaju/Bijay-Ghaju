@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { CONTACT, dict, repairs, type Lang } from "./content";
+import { getService, servicePath, services, type Service } from "./services";
 
 /**
  * The site's public address: canonical links, the sitemap, share previews, llms.txt and the structured data all
@@ -12,13 +13,13 @@ export const abs = (p: string) => `${SITE_URL}${p === "/" ? "" : p}` || SITE_URL
 
 export const seo = {
   en: {
-    title: "Bijay Electronics: TV, Fridge & Electrical Repair in Kathmandu, Lalitpur, Bhaktapur",
+    title: "TV, Fridge & Washing Machine Repair in Kathmandu | Bijay Electronics",
     description:
       "20+ years repairing TVs, fridges, washing machines, phones, laptops and home wiring. Home visits across Kathmandu, Lalitpur and Bhaktapur. Price before work. Call 9840051000.",
     locale: "en_US",
   },
   ne: {
-    title: "बिजय इलेक्ट्रोनिक्स: काठमाडौं, ललितपुर, भक्तपुरमा टिभी, फ्रिज र बिजुली मर्मत",
+    title: "काठमाडौंमा टिभी, फ्रिज र वासिङ मेसिन मर्मत | बिजय इलेक्ट्रोनिक्स",
     description:
       "२० वर्षभन्दा बढीदेखि टिभी, फ्रिज, वासिङ मेसिन, मोबाइल, ल्यापटप र घरको वायरिङ मर्मत। काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा। काम अघि मूल्य। फोन: 9840051000।",
     locale: "ne_NP",
@@ -26,24 +27,32 @@ export const seo = {
 } as const;
 
 export function bijayMetadata(lang: Lang): Metadata {
-  const s = seo[lang];
+  return pageMetadata(lang, seo[lang], { en: path("en"), ne: path("ne") });
+}
+
+/** The same for a repair page, e.g. /fridge-repair. */
+export function bijayServiceMetadata(slug: string, lang: Lang): Metadata {
+  return pageMetadata(lang, getService(slug)[lang], { en: servicePath(slug, "en"), ne: servicePath(slug, "ne") });
+}
+
+function pageMetadata(lang: Lang, s: { title: string; description: string }, urls: Record<Lang, string>): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
     title: s.title,
     description: s.description,
     applicationName: "Bijay Electronics",
     alternates: {
-      canonical: path(lang),
-      languages: { en: "/", ne: "/ne", "x-default": "/" },
+      canonical: urls[lang],
+      languages: { ...urls, "x-default": urls.en },
     },
     icons: { icon: "/sites/bijay/favicon.png", apple: "/sites/bijay/apple-icon.png" },
     openGraph: {
       type: "website",
-      url: path(lang),
+      url: urls[lang],
       siteName: "Bijay Electronics",
       title: s.title,
       description: s.description,
-      locale: s.locale,
+      locale: seo[lang].locale,
       alternateLocale: [lang === "ne" ? seo.en.locale : seo.ne.locale],
       images: [{ url: "/sites/bijay/og.jpg", width: 1200, height: 630, alt: "Bijay Electronics" }],
     },
@@ -51,6 +60,55 @@ export function bijayMetadata(lang: Lang): Metadata {
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
     formatDetection: { telephone: true },
     category: "Electronics repair",
+  };
+}
+
+/** A repair's own page, if it has one (left out of the structured data if not). */
+const servicePage = (id: string, lang: Lang) => {
+  const s = services.find((x) => x.id === id);
+  return s && abs(servicePath(s.slug, lang));
+};
+
+/** Structured data for a repair page: the business, this one service, the page and its place in the site. */
+export function bijayServiceJsonLd(service: Service, lang: Lang) {
+  const s = service[lang];
+  const url = abs(servicePath(service.slug, lang));
+  const [business, website] = bijayJsonLd(lang)["@graph"];
+  const photo = repairs.find((r) => r.id === service.id)?.photo;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      business,
+      website,
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: s.name,
+        description: s.description,
+        serviceType: service.en.name,
+        url,
+        image: photo && `${SITE_URL}${photo}`,
+        provider: { "@id": `${SITE_URL}/#business` },
+        areaServed: ["Kathmandu", "Lalitpur", "Bhaktapur"].map((name) => ({ "@type": "City", name })),
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: s.title,
+        description: s.description,
+        inLanguage: lang,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${url}#service` },
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: dict[lang].service.home, item: abs(path(lang)) },
+            { "@type": "ListItem", position: 2, name: s.name, item: url },
+          ],
+        },
+      },
+    ],
   };
 }
 
@@ -105,6 +163,7 @@ export function bijayJsonLd(lang: Lang) {
               name: r[lang][0],
               description: r[lang][1],
               serviceType: r.en[0],
+              url: servicePage(r.id, lang),
               provider: { "@id": org },
               areaServed: cities,
             },

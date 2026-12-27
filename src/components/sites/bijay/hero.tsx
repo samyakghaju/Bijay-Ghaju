@@ -73,10 +73,10 @@ function check(f: Form): Field[] {
 }
 
 /** The booking form, right under the hero: every "Book a repair" on the page lands here. It emails Bijay. */
-export function BookRepair() {
+export function BookRepair({ device = "" }: { device?: string }) {
   const { t, lang } = useLang();
   const b = t.booking;
-  const [f, setF] = useState<Form>(blank);
+  const [f, setF] = useState<Form>({ ...blank, device });
   const [bad, setBad] = useState<Field[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const form = useRef<HTMLFormElement>(null);
@@ -144,7 +144,7 @@ export function BookRepair() {
             <h3>{b.doneTitle}</h3>
             <p>{b.doneBody.replace("{name}", f.name.trim()).replace("{phone}", f.phone)}</p>
             <p>{b.doneFaster} <a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></p>
-            <button className="btn btn--secondary" type="button" onClick={() => { setF(blank); setState("idle"); }}>{b.another}</button>
+            <button className="btn btn--secondary" type="button" onClick={() => { setF({ ...blank, device }); setState("idle"); }}>{b.another}</button>
           </div>
         ) : (
           <form id="book" ref={form} className="book" noValidate onSubmit={submit}>

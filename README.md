@@ -3,7 +3,8 @@
 The website for **Bijay Electronics**: electronics and electrical repair across Kathmandu, Lalitpur and Bhaktapur,
 from the office in Madhyapur Thimi. Live at https://bijayghaju.com.np.
 
-Next.js 16. English at `/`, Nepali at `/ne`.
+Next.js 16. English at `/`, Nepali at `/ne`. Repair pages: `/tv-repair`, `/fridge-repair`, `/washing-machine-repair`
+(and the same under `/ne`).
 
 ## Run it
 ```
@@ -17,6 +18,8 @@ npm run dev        # http://localhost:3000
   contact details (phone, WhatsApp, areas, office, hours). Edit text here.
 - `src/components/sites/bijay/`: the page sections (`header.tsx`, `hero.tsx` with the booking form, `sections.tsx`)
   and `seo.ts` (titles, descriptions, structured data, the site address).
+- `src/components/sites/bijay/services.ts`: the text of the repair pages. A new page also needs a line in `repairPages`
+  (`content.ts`) and two small route files like `src/app/(en)/fridge-repair/page.tsx`.
 - `src/app/api/book/route.ts`: the booking form's email sender.
 - `src/app/robots.ts`, `sitemap.ts`, `manifest.ts`, `llms.txt/route.ts`: files for search engines and AI assistants.
 - `public/sites/bijay/`: logos, icons, share image, hero picture.

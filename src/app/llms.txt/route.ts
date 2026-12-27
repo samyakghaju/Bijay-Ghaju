@@ -1,5 +1,6 @@
 import { CONTACT, dict, repairs } from "@/components/sites/bijay/content";
 import { SITE_URL, seo } from "@/components/sites/bijay/seo";
+import { services } from "@/components/sites/bijay/services";
 
 export const dynamic = "force-static";
 
@@ -54,6 +55,7 @@ ${en.faq.items.map(([q, a]) => `### ${q}\n${a}`).join("\n\n")}
 ## Pages
 - [English](${SITE_URL}/)
 - [नेपाली (Nepali)](${SITE_URL}/ne)
+${services.map((s) => `- [${s.en.name}](${SITE_URL}/${s.slug}): ${s.en.faults.map((f) => f.q.toLowerCase()).join(", ")}`).join("\n")}
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

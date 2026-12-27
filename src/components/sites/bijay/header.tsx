@@ -44,7 +44,7 @@ const Logo = () => (
 );
 
 export function Header() {
-  const { t, lang } = useLang();
+  const { t, lang, slug, at } = useLang();
   const [menu, setMenu] = useState(false);
   const [current, setCurrent] = useState("");
   const [bar, setBar] = useState(false);
@@ -88,7 +88,7 @@ export function Header() {
 
   // the other language is its own page, so the switch is a plain link (and a crawler can follow it)
   const langButton = (className: string) => (
-    <a className={className} href={other === "ne" ? "/ne" : "/"} hrefLang={other} lang={other} aria-label={t.langSwitchLabel}>
+    <a className={className} href={slug ? (other === "ne" ? `/ne/${slug}` : `/${slug}`) : other === "ne" ? "/ne" : "/"} hrefLang={other} lang={other} aria-label={t.langSwitchLabel}>
       {t.langSwitch}
     </a>
   );
@@ -99,13 +99,13 @@ export function Header() {
       <header className="nav">
         <div className="container">
           <div className="nav__pill">
-            <a className="nav__logo" href="#top" aria-label="Bijay Electronics">
+            <a className="nav__logo" href={slug ? (lang === "ne" ? "/ne" : "/") : "#top"} aria-label="Bijay Electronics">
               <Logo />
             </a>
             <ul className="nav__links">
               {links.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} aria-current={current === l.id ? "true" : undefined}>{l.label}</a>
+                  <a href={at(l.id)} aria-current={current === l.id ? "true" : undefined}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -147,7 +147,7 @@ export function Header() {
           <ul>
             {links.map((l) => (
               <li key={l.id}>
-                <a href={`#${l.id}`} onClick={closeMenu}>{l.label}</a>
+                <a href={at(l.id)} onClick={closeMenu}>{l.label}</a>
               </li>
             ))}
           </ul>
