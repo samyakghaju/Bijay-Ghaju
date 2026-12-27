@@ -8,6 +8,7 @@ export const CONTACT = {
   areas: { en: "Kathmandu, Lalitpur and Bhaktapur", ne: "काठमाडौं, ललितपुर र भक्तपुर" },
   office: { en: "Near Himchuli Academy, Madhyapur Thimi, Bhaktapur", ne: "हिमचुली एकेडेमी नजिक, मध्यपुर थिमि, भक्तपुर" },
   officeMap: "https://share.google/rYQYcVro8bQdv3sx8", // the Google Business listing
+  facebook: "https://www.facebook.com/bijayrepair/",
   opens: "07:00", // the same hours as below, in the form search engines read
   closes: "20:00",
   hours: { en: "7 AM to 8 PM", ne: "बिहान ७ बजेदेखि बेलुका ८ बजेसम्म" },
@@ -144,6 +145,7 @@ export const dict = {
       hours: "Opening hours",
       map: "Open in Google Maps",
       chat: "Chat on WhatsApp",
+      facebook: "Facebook page",
       photo: "Bijay Ghaju on the phone",
     },
     foot: {
@@ -282,6 +284,7 @@ export const dict = {
       hours: "खुल्ने समय",
       map: "गुगल म्यापमा हेर्नुहोस्",
       chat: "ह्वाट्सएपमा कुरा गर्नुहोस्",
+      facebook: "फेसबुक पेज",
       photo: "फोनमा कुरा गर्दै बिजय घजु",
     },
     foot: {

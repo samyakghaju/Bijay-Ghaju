@@ -136,6 +136,7 @@ export function bijayJsonLd(lang: Lang) {
         telephone: `+977-${CONTACT.phone}`,
         address: { "@type": "PostalAddress", streetAddress: "Near Himchuli Academy", addressLocality: "Madhyapur Thimi", addressRegion: "Bhaktapur", addressCountry: "NP" },
         hasMap: CONTACT.officeMap,
+        sameAs: [CONTACT.facebook],
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],

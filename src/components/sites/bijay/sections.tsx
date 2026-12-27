@@ -325,6 +325,7 @@ export function Footer() {
             <ul>
               <li><a href={`tel:${CONTACT.phone}`}>{t.contact.phone}: {CONTACT.phone}</a></li>
               <li><a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer">{t.contact.chat}</a></li>
+              <li><a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">{t.contact.facebook}</a></li>
               <li>{t.contact.office}: {CONTACT.office[lang]}</li>
               <li>{t.contact.areas}: {CONTACT.areas[lang]}</li>
               <li>{t.contact.hours}: {CONTACT.hours[lang]}</li>

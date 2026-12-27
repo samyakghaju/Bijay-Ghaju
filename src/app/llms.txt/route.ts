@@ -24,6 +24,7 @@ Bijay Electronics (बिजय इलेक्ट्रोनिक्स), run
 ## Contact
 - Phone: ${CONTACT.phone} (+977 ${CONTACT.phone})
 - WhatsApp: https://wa.me/${CONTACT.whatsapp}
+- Facebook: ${CONTACT.facebook}
 - Office: ${CONTACT.office.en}
 - Areas served: ${CONTACT.areas.en}
 - Opening hours: ${CONTACT.hours.en}
