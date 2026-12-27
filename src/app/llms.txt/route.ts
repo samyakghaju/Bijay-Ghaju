@@ -19,7 +19,7 @@ export function GET() {
 
 > ${seo.en.description}
 
-Bijay Electronics (बिजय इलेक्ट्रोनिक्स) is an electronics and electrical repair business with more than 20 years of experience. Its office is ${CONTACT.office.en.replace(/^Near/, "near")}, Nepal, and its technicians make home visits across ${CONTACT.areas.en}. Customers can also bring devices to the office, after calling first.
+Bijay Electronics (बिजय इलेक्ट्रोनिक्स), run by Bijay Ghaju (बिजय घजु), is an electronics and electrical repair business with more than 20 years of experience. Its office is ${CONTACT.office.en.replace(/^Near/, "near")}, Nepal, and its technicians make home visits across ${CONTACT.areas.en}. Customers can also bring devices to the office, after calling first.
 
 ## Contact
 - Phone: ${CONTACT.phone} (+977 ${CONTACT.phone})

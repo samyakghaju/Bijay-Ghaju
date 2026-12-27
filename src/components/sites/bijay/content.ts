@@ -91,7 +91,7 @@ export const dict = {
     ],
     about: {
       h2: "20 years of fixing things properly",
-      p1: "For more than 20 years, Bijay Electronics has repaired the TVs, fridges, washing machines and wiring of homes and shops across Kathmandu, Lalitpur and Bhaktapur.",
+      p1: "Bijay Electronics is run by Bijay Ghaju, who has repaired electronics for more than 20 years. We fix the TVs, fridges, washing machines and wiring of homes and shops across Kathmandu, Lalitpur and Bhaktapur.",
       p2: "That time shows in the work. We find the real fault instead of guessing, we tell you the price before we start, and we would rather repair a part than sell you a new machine.",
       points: [
         ["Found, not guessed", "Two decades of seeing the same faults means we know where to look."],
@@ -134,7 +134,7 @@ export const dict = {
       ],
     },
     contact: {
-      h2: "Talk to Bijay",
+      h2: "Talk to Bijay Ghaju",
       lead: "Call, message, or visit the shop. Tell us what's broken and we'll tell you what it takes to fix it.",
       phone: "Phone",
       whatsapp: "WhatsApp",
@@ -144,7 +144,7 @@ export const dict = {
       hours: "Opening hours",
       map: "Open in Google Maps",
       chat: "Chat on WhatsApp",
-      photo: "Bijay on the phone",
+      photo: "Bijay Ghaju on the phone",
     },
     foot: {
       statement: "Electronics and electrical repair, at our shop or at your home.",
@@ -229,7 +229,7 @@ export const dict = {
     ],
     about: {
       h2: "२० वर्षदेखि भरपर्दो मर्मत",
-      p1: "२० वर्षभन्दा बढी समयदेखि बिजय इलेक्ट्रोनिक्सले काठमाडौं, ललितपुर र भक्तपुरका घर र पसलका टिभी, फ्रिज, वासिङ मेसिन र वायरिङ मर्मत गर्दै आएको छ।",
+      p1: "बिजय इलेक्ट्रोनिक्स बिजय घजुले चलाउनुहुन्छ, जो २० वर्षभन्दा बढी समयदेखि इलेक्ट्रोनिक्स मर्मत गर्दै आउनुभएको छ। हामी काठमाडौं, ललितपुर र भक्तपुरका घर र पसलका टिभी, फ्रिज, वासिङ मेसिन र वायरिङ मर्मत गर्छौं।",
       p2: "यो अनुभव कामैमा देखिन्छ। हामी अन्दाज होइन, साँचो गल्ती पत्ता लगाउँछौं; काम सुरु गर्नुअघि मूल्य बताउँछौं; र नयाँ मेसिन बेच्नुभन्दा पार्ट मर्मत गर्न रुचाउँछौं।",
       points: [
         ["अन्दाज होइन, जाँचेर", "दुई दशकमा उस्तै समस्या धेरैपटक देखेकाले कहाँ हेर्ने भन्ने थाहा छ।"],
@@ -272,7 +272,7 @@ export const dict = {
       ],
     },
     contact: {
-      h2: "बिजयसँग कुरा गर्नुहोस्",
+      h2: "बिजय घजुसँग कुरा गर्नुहोस्",
       lead: "फोन गर्नुहोस्, म्यासेज गर्नुहोस्, वा पसलमै आउनुहोस्। के बिग्रियो भन्नुहोस्, बनाउन के लाग्छ हामी बताउँछौं।",
       phone: "फोन",
       whatsapp: "ह्वाट्सएप",
@@ -282,7 +282,7 @@ export const dict = {
       hours: "खुल्ने समय",
       map: "गुगल म्यापमा हेर्नुहोस्",
       chat: "ह्वाट्सएपमा कुरा गर्नुहोस्",
-      photo: "फोनमा कुरा गर्दै बिजय",
+      photo: "फोनमा कुरा गर्दै बिजय घजु",
     },
     foot: {
       statement: "इलेक्ट्रोनिक्स र बिजुली मर्मत, हाम्रो पसलमा वा तपाईंको घरमै।",

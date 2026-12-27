@@ -15,13 +15,13 @@ export const seo = {
   en: {
     title: "TV, Fridge & Washing Machine Repair in Kathmandu | Bijay Electronics",
     description:
-      "20+ years repairing TVs, fridges, washing machines, phones, laptops and home wiring. Home visits across Kathmandu, Lalitpur and Bhaktapur. Price before work. Call 9840051000.",
+      "Bijay Ghaju repairs TVs, fridges, washing machines and home wiring, with 20+ years of experience. Home visits in Kathmandu, Lalitpur and Bhaktapur. Call 9840051000.",
     locale: "en_US",
   },
   ne: {
     title: "काठमाडौंमा टिभी, फ्रिज र वासिङ मेसिन मर्मत | बिजय इलेक्ट्रोनिक्स",
     description:
-      "२० वर्षभन्दा बढीदेखि टिभी, फ्रिज, वासिङ मेसिन, मोबाइल, ल्यापटप र घरको वायरिङ मर्मत। काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा। काम अघि मूल्य। फोन: 9840051000।",
+      "बिजय घजु: २० वर्षभन्दा बढीदेखि टिभी, फ्रिज, वासिङ मेसिन र घरको वायरिङ मर्मत। काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा। काम अघि मूल्य। फोन: 9840051000।",
     locale: "ne_NP",
   },
 } as const;
@@ -143,6 +143,7 @@ export function bijayJsonLd(lang: Lang) {
           closes: CONTACT.closes,
         },
         areaServed: cities,
+        employee: { "@type": "Person", "@id": `${SITE_URL}/#bijay`, name: "Bijay Ghaju", alternateName: "बिजय घजु", worksFor: { "@id": org } },
         knowsLanguage: ["en", "ne"],
         slogan: lang === "ne" ? `${t.hero.h1a} ${t.hero.h1b}` : "Broken TV or fridge? We fix it.",
         contactPoint: {
