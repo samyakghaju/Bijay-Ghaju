@@ -384,12 +384,13 @@
 .rd .rgroup__h { font-size: var(--text-lg); padding-top: var(--space-sm); }
 .rd .rgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
 .rd .rgrid > li { display: grid; }
-.rd .rcard { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: var(--space-2xs); width: 100%; padding: var(--space-md); text-align: left; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); font: inherit; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.rd .rcard { display: grid; grid-template-rows: auto auto 1fr auto auto; align-content: start; gap: var(--space-2xs); width: 100%; padding: var(--space-md); text-align: left; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); font: inherit; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .rd .rcard:hover { border-color: var(--color-brand); box-shadow: 0 6px 20px -12px oklch(30% 0.14 264 / 0.45); }
 .rd .rcard:active { transform: scale(0.99); }
 .rd .rcard__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--space-xs); border-radius: 12px; background: var(--color-paper-2); color: var(--color-brand); }
 .rd .rcard__name { font-size: var(--text-md); font-weight: 700; }
 .rd .rcard__line { font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.45; }
+.rd .rcard__from { margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); }
 .rd .rcard__go { display: inline-flex; align-items: center; gap: var(--space-2xs); margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: 700; color: var(--color-brand); }
 .rd .rcard:hover .rcard__go svg { transform: translateX(2px); }
 .rd .rcard__go svg { transition: transform var(--dur-micro) var(--ease-out); }
@@ -447,9 +448,9 @@
   .rd .rcard { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--space-md); align-items: start; }
   .rd .rcard__icon { grid-row: span 3; margin: 0; }
   .rd .rcard--photo { grid-template-columns: 112px minmax(0, 1fr); padding: 0 var(--space-md) 0 0; }
-  .rd .rcard__pic { grid-row: span 3; position: relative; margin: 0; min-height: 100%; }
+  .rd .rcard__pic { grid-row: span 3; position: relative; width: 100%; margin: 0; min-height: 100%; }
   .rd .rcard--photo .rcard__name { padding-top: var(--space-md); }
-  .rd .rcard--photo .rcard__line { padding-bottom: var(--space-md); }
+  .rd .rcard--photo .rcard__from { margin-top: 0; padding-bottom: var(--space-md); }
   .rd .rcard__pic img { position: absolute; inset: 0; }
   .rd .rcard__go { display: none; }
   .rd .flow { grid-template-columns: minmax(0, 1fr); }

@@ -79,6 +79,7 @@ export function Repairs() {
                       )}
                       <span className="rcard__name">{name}</span>
                       <span className="rcard__line">{line}</span>
+                      <span className="rcard__from">{t.repairs.from(r.from)}</span>
                       <span className="rcard__go">{t.repairs.bookThis}<Arrow /></span>
                     </button>
                   </li>

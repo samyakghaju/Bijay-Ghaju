@@ -13,7 +13,7 @@ export function GET() {
   const group = (g: string) =>
     repairs
       .filter((r) => r.group === g)
-      .map((r) => `- ${r.en[0]}: ${r.en[1]}`)
+      .map((r) => `- ${r.en[0]}: ${r.en[1]}. ${en.repairs.from(r.from)}`)
       .join("\n");
   const body = `# Bijay Electronics
 

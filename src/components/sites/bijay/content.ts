@@ -76,8 +76,9 @@ export const dict = {
     },
     repairs: {
       h2: "What we repair",
-      lead: "Home appliances, gadgets and electrical work. If it runs on electricity, ask us.",
+      lead: "Home appliances, gadgets and electrical work. If it runs on electricity, ask us. Prices show where a repair usually starts.",
       bookThis: "Book",
+      from: (npr: string) => `From NPR ${npr}`,
       groups: { home: "Home appliances", gadgets: "Electronics and gadgets", electrical: "Electrical work" },
       emergencyTitle: "Emergency electrical support",
       emergencyText: "Sparks, a burning smell, power gone in part of the house, or a main switch that keeps tripping. Switch off the main supply first, then call us.",
@@ -222,8 +223,9 @@ export const dict = {
     },
     repairs: {
       h2: "हामी के-के मर्मत गर्छौं",
-      lead: "घरायसी उपकरण, ग्याजेट र बिजुलीको काम। बिजुलीले चल्ने जे पनि हो, हामीलाई सोध्नुहोस्।",
+      lead: "घरायसी उपकरण, ग्याजेट र बिजुलीको काम। बिजुलीले चल्ने जे पनि हो, हामीलाई सोध्नुहोस्। यहाँ सुरु हुने सामान्य मूल्य छ।",
       bookThis: "बुक",
+      from: (npr: string) => `रु ${npr} देखि`,
       groups: { home: "घरायसी उपकरण", gadgets: "इलेक्ट्रोनिक्स र ग्याजेट", electrical: "बिजुलीको काम" },
       emergencyTitle: "आपत्कालीन बिजुली सेवा",
       emergencyText: "स्पार्क, जलेको गन्ध, घरको केही भागमा बत्ती गएको, वा मेन स्विच बारम्बार ट्रिप हुने। पहिले मेन स्विच बन्द गर्नुहोस्, अनि हामीलाई फोन गर्नुहोस्।",
@@ -316,26 +318,27 @@ export const dict = {
 
 /**
  * The repairs, grouped. Names and lines in both languages; icons live with the Repairs section.
+ * `from` is the usual starting price in rupees. For the TV, fridge and washing machine it is the lowest in `prices` below.
  * To show a photo on a card instead of its icon, put the file in public/sites/bijay/repairs/ and set
  * photo, e.g. photo: "/sites/bijay/repairs/washing.webp" (a square picture, 800px wide, works best).
  */
-export type Repair = { id: string; group: "home" | "gadgets" | "electrical"; en: readonly [string, string]; ne: readonly [string, string]; photo?: string };
+export type Repair = { id: string; group: "home" | "gadgets" | "electrical"; from: string; en: readonly [string, string]; ne: readonly [string, string]; photo?: string };
 
 export const repairs: readonly Repair[] = [
-  { id: "washing", group: "home", en: ["Washing machine", "Not spinning, not draining, leaking, noisy drum"], ne: ["वासिङ मेसिन", "घुम्दैन, पानी निस्कँदैन, चुहिन्छ, आवाज आउँछ"], photo: "/sites/bijay/repairs/washing.webp" },
-  { id: "fridge", group: "home", en: ["Fridge", "Not cooling, ice build-up, gas refill, leaking"], ne: ["फ्रिज", "चिसो हुँदैन, बरफ जम्छ, ग्यास भर्ने, चुहिन्छ"], photo: "/sites/bijay/repairs/fridge.webp" },
-  { id: "oven", group: "home", en: ["Oven and microwave", "Not heating, sparking, buttons or timer dead"], ne: ["ओभन र माइक्रोवेभ", "तातो हुँदैन, स्पार्क गर्छ, बटन वा टाइमर चल्दैन"], photo: "/sites/bijay/repairs/oven.webp" },
-  { id: "geyser", group: "home", en: ["Geyser and water heater", "No hot water, tripping, leaking tank"], ne: ["गिजर र वाटर हिटर", "तातो पानी आउँदैन, ट्रिप हुन्छ, ट्याङ्की चुहिन्छ"], photo: "/sites/bijay/repairs/geyser.webp" },
-  { id: "pump", group: "home", en: ["Water pump and motor", "Won't start, weak pressure, overheating"], ne: ["पानी तान्ने मोटर", "चल्दैन, प्रेसर कम छ, धेरै तात्छ"], photo: "/sites/bijay/repairs/pump.webp" },
-  { id: "tv", group: "gadgets", en: ["TV", "No picture, no sound, broken screen, power faults"], ne: ["टिभी", "तस्बिर आउँदैन, आवाज आउँदैन, स्क्रिन फुटेको, पावरको समस्या"], photo: "/sites/bijay/repairs/tv.webp" },
-  { id: "phone", group: "gadgets", en: ["Mobile phone", "Screen, battery, charging port, water damage"], ne: ["मोबाइल फोन", "स्क्रिन, ब्याट्री, चार्जिङ पोर्ट, पानी पसेको"], photo: "/sites/bijay/repairs/phone.webp" },
-  { id: "laptop", group: "gadgets", en: ["Laptop and computer", "Won't start, slow, screen, keyboard, battery"], ne: ["ल्यापटप र कम्प्युटर", "खुल्दैन, ढिलो चल्छ, स्क्रिन, किबोर्ड, ब्याट्री"], photo: "/sites/bijay/repairs/laptop.webp" },
-  { id: "inverter", group: "gadgets", en: ["Inverter, UPS and battery", "Not charging, short backup, battery change"], ne: ["इन्भर्टर, युपिएस र ब्याट्री", "चार्ज हुँदैन, ब्याकअप छोटो, ब्याट्री फेर्ने"], photo: "/sites/bijay/repairs/inverter.webp" },
-  { id: "sound", group: "gadgets", en: ["Speaker and home theatre", "No sound, crackling, amplifier faults"], ne: ["स्पिकर र होम थियेटर", "आवाज आउँदैन, खरखर गर्छ, एम्प्लिफायरको समस्या"], photo: "/sites/bijay/repairs/sound.webp" },
-  { id: "cctv", group: "gadgets", en: ["CCTV cameras", "Camera installation, DVR setup, no signal, repairs"], ne: ["सीसीटीभी क्यामेरा", "क्यामेरा जडान, डीभीआर सेटअप, सिग्नल नआउने, मर्मत"], photo: "/sites/bijay/repairs/cctv.webp" },
-  { id: "wiring", group: "electrical", en: ["Wiring and switchboards", "Short circuits, sockets, MCB and DB boards"], ne: ["वायरिङ र स्विचबोर्ड", "सर्ट सर्किट, सकेट, एमसीबी र डीबी बोर्ड"], photo: "/sites/bijay/repairs/wiring.webp" },
-  { id: "voltage", group: "electrical", en: ["Earthing and voltage problems", "Low voltage, shocks from appliances, stabilizer setup"], ne: ["अर्थिङ र भोल्टेज समस्या", "कम भोल्टेज, उपकरणबाट करेन्ट लाग्ने, स्टेबिलाइजर जडान"], photo: "/sites/bijay/repairs/voltage.webp" },
-  { id: "install", group: "electrical", en: ["Installation", "TV wall mounts, geysers and stabilizers fitted safely"], ne: ["जडान सेवा", "टिभी भित्तामा राख्ने, गिजर र स्टेबिलाइजरको सुरक्षित जडान"], photo: "/sites/bijay/repairs/install.webp" },
+  { id: "washing", group: "home", from: "1,000", en: ["Washing machine", "Not spinning, not draining, leaking, noisy drum"], ne: ["वासिङ मेसिन", "घुम्दैन, पानी निस्कँदैन, चुहिन्छ, आवाज आउँछ"], photo: "/sites/bijay/repairs/washing.webp" },
+  { id: "fridge", group: "home", from: "1,200", en: ["Fridge", "Not cooling, ice build-up, gas refill, leaking"], ne: ["फ्रिज", "चिसो हुँदैन, बरफ जम्छ, ग्यास भर्ने, चुहिन्छ"], photo: "/sites/bijay/repairs/fridge.webp" },
+  { id: "oven", group: "home", from: "1,000", en: ["Oven and microwave", "Not heating, sparking, buttons or timer dead"], ne: ["ओभन र माइक्रोवेभ", "तातो हुँदैन, स्पार्क गर्छ, बटन वा टाइमर चल्दैन"], photo: "/sites/bijay/repairs/oven.webp" },
+  { id: "geyser", group: "home", from: "1,500", en: ["Geyser and water heater", "No hot water, tripping, leaking tank"], ne: ["गिजर र वाटर हिटर", "तातो पानी आउँदैन, ट्रिप हुन्छ, ट्याङ्की चुहिन्छ"], photo: "/sites/bijay/repairs/geyser.webp" },
+  { id: "pump", group: "home", from: "1,000", en: ["Water pump and motor", "Won't start, weak pressure, overheating"], ne: ["पानी तान्ने मोटर", "चल्दैन, प्रेसर कम छ, धेरै तात्छ"], photo: "/sites/bijay/repairs/pump.webp" },
+  { id: "tv", group: "gadgets", from: "1,500", en: ["TV", "No picture, no sound, broken screen, power faults"], ne: ["टिभी", "तस्बिर आउँदैन, आवाज आउँदैन, स्क्रिन फुटेको, पावरको समस्या"], photo: "/sites/bijay/repairs/tv.webp" },
+  { id: "phone", group: "gadgets", from: "800", en: ["Mobile phone", "Screen, battery, charging port, water damage"], ne: ["मोबाइल फोन", "स्क्रिन, ब्याट्री, चार्जिङ पोर्ट, पानी पसेको"], photo: "/sites/bijay/repairs/phone.webp" },
+  { id: "laptop", group: "gadgets", from: "1,000", en: ["Laptop and computer", "Won't start, slow, screen, keyboard, battery"], ne: ["ल्यापटप र कम्प्युटर", "खुल्दैन, ढिलो चल्छ, स्क्रिन, किबोर्ड, ब्याट्री"], photo: "/sites/bijay/repairs/laptop.webp" },
+  { id: "inverter", group: "gadgets", from: "1,500", en: ["Inverter, UPS and battery", "Not charging, short backup, battery change"], ne: ["इन्भर्टर, युपिएस र ब्याट्री", "चार्ज हुँदैन, ब्याकअप छोटो, ब्याट्री फेर्ने"], photo: "/sites/bijay/repairs/inverter.webp" },
+  { id: "sound", group: "gadgets", from: "800", en: ["Speaker and home theatre", "No sound, crackling, amplifier faults"], ne: ["स्पिकर र होम थियेटर", "आवाज आउँदैन, खरखर गर्छ, एम्प्लिफायरको समस्या"], photo: "/sites/bijay/repairs/sound.webp" },
+  { id: "cctv", group: "gadgets", from: "1,000", en: ["CCTV cameras", "Camera installation, DVR setup, no signal, repairs"], ne: ["सीसीटीभी क्यामेरा", "क्यामेरा जडान, डीभीआर सेटअप, सिग्नल नआउने, मर्मत"], photo: "/sites/bijay/repairs/cctv.webp" },
+  { id: "wiring", group: "electrical", from: "500", en: ["Wiring and switchboards", "Short circuits, sockets, MCB and DB boards"], ne: ["वायरिङ र स्विचबोर्ड", "सर्ट सर्किट, सकेट, एमसीबी र डीबी बोर्ड"], photo: "/sites/bijay/repairs/wiring.webp" },
+  { id: "voltage", group: "electrical", from: "1,000", en: ["Earthing and voltage problems", "Low voltage, shocks from appliances, stabilizer setup"], ne: ["अर्थिङ र भोल्टेज समस्या", "कम भोल्टेज, उपकरणबाट करेन्ट लाग्ने, स्टेबिलाइजर जडान"], photo: "/sites/bijay/repairs/voltage.webp" },
+  { id: "install", group: "electrical", from: "1,500", en: ["Installation", "TV wall mounts, geysers and stabilizers fitted safely"], ne: ["जडान सेवा", "टिभी भित्तामा राख्ने, गिजर र स्टेबिलाइजरको सुरक्षित जडान"], photo: "/sites/bijay/repairs/install.webp" },
 ] as const;
 
 /** Repairs with a page of their own (its text is in services.ts), for the links in the footer and the repairs list. */
