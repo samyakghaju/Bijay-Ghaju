@@ -4,7 +4,7 @@ import { CONTACT, type Lang } from "./content";
  * The repair pages (/tv-repair, /fridge-repair, /washing-machine-repair, and the same under /ne): one page per
  * appliance, written around the faults people describe when they search. To add one: write it here, add it
  * to `repairPages` in content.ts, and add the two small route files. General repair facts only; prices and
- * our own warranty terms stay out until Bijay gives them. He repairs every brand; never say or imply he is authorised by one.
+ * our own warranty terms live in content.ts. He repairs every brand; never say or imply he is authorised by one.
  */
 export type Fault = { q: string; why: string; first: string };
 export type ServiceText = {

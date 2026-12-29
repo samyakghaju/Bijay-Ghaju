@@ -1,6 +1,6 @@
 import { CONTACT, dict, repairs, type Lang } from "./content";
 import { BookRepair, PhoneIcon } from "./hero";
-import { Areas, Contact, Faq, HowItWorks, Testimonials } from "./sections";
+import { Areas, Contact, Faq, HowItWorks, Prices, Testimonials } from "./sections";
 import { bijayServiceJsonLd } from "./seo";
 import { getService, servicePath, services } from "./services";
 import { Shell } from "./shell";
@@ -57,6 +57,7 @@ export function ServicePage({ slug, lang }: { slug: string; lang: Lang }) {
 
       <BookRepair device={service.id} />
       <HowItWorks />
+      <Prices job={service.id} />
       <Testimonials job={service.id} />
       <Faq items={[...s.faq, ...t.faq.items.slice(0, 3)]} />
       <Areas />

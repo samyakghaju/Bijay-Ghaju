@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 import { PhoneIcon } from "./hero";
-import { CONTACT, repairPages, repairs, requestBooking, reviews, useLang } from "./i18n";
+import { CONTACT, prices, repairPages, repairs, requestBooking, reviews, useLang } from "./i18n";
 
 /* line icons, 24px grid, drawn in currentColor */
 const ICONS: Record<string, ReactNode> = {
@@ -176,6 +176,26 @@ export function Testimonials({ job }: { job?: string }) {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Usual prices and the repair warranty; a repair page shows the visit and its own repairs. */
+export function Prices({ job }: { job?: string }) {
+  const { t, lang } = useLang();
+  return (
+    <section className="section prices" id="prices" aria-labelledby="prices-h">
+      <div className="container">
+        <h2 id="prices-h">{t.prices.h2}</h2>
+        <p className="lead">{t.prices.lead}</p>
+        <ul className="prices__list">
+          {prices.filter((p) => !job || !p.job || p.job === job).map((p) => (
+            <li key={p.en}><span>{p[lang]}</span><b>{lang === "ne" ? "रु" : "NPR"} {p.npr}</b></li>
+          ))}
+        </ul>
+        <h3>{t.prices.warrantyH}</h3>
+        <p>{t.prices.warranty}</p>
       </div>
     </section>
   );

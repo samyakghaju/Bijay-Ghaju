@@ -504,6 +504,15 @@
 .rd .reviews__list figcaption { display: grid; font-size: var(--text-sm); color: var(--color-ink-2); }
 .rd .reviews__list b { font-size: var(--text-md); color: var(--color-ink); }
 
+/* usual prices and the repair warranty */
+.rd .prices h2 { font-size: var(--text-section); }
+.rd .prices h2 + p { margin-top: var(--space-sm); }
+.rd .prices__list { max-width: 720px; margin: var(--space-xl) 0; padding: 0; list-style: none; }
+.rd .prices__list li { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
+.rd .prices__list b { white-space: nowrap; }
+.rd .prices h3 { font-size: var(--text-xl); }
+.rd .prices h3 + p { max-width: 60ch; margin-top: var(--space-xs); }
+
 /* ---------- about: 20 years ---------- */
 .rd .about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
 .rd .about__mark { display: grid; place-content: center; justify-items: center; aspect-ratio: 1 / 1; max-height: 480px; border-radius: 28px; background: var(--color-field); color: var(--color-on-field); }

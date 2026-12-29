@@ -1,6 +1,6 @@
 import type { Lang } from "./content";
 import { BookRepair, Hero } from "./hero";
-import { About, Areas, Contact, Faq, HowItWorks, Proof, Repairs, Testimonials } from "./sections";
+import { About, Areas, Contact, Faq, HowItWorks, Prices, Proof, Repairs, Testimonials } from "./sections";
 import { bijayJsonLd } from "./seo";
 import { Shell } from "./shell";
 
@@ -13,6 +13,7 @@ export function BijayPage({ lang }: { lang: Lang }) {
       <BookRepair />
       <Repairs />
       <HowItWorks />
+      <Prices />
       <About />
       <Testimonials />
       <Faq />

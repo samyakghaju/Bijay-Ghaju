@@ -1,4 +1,4 @@
-import { CONTACT, dict, repairs } from "@/components/sites/bijay/content";
+import { CONTACT, dict, prices, repairs } from "@/components/sites/bijay/content";
 import { SITE_URL, seo } from "@/components/sites/bijay/seo";
 import { services } from "@/components/sites/bijay/services";
 
@@ -46,6 +46,13 @@ ${en.repairs.emergencyText}
 
 ## How a repair works
 ${en.how.steps.map(([h, p], i) => `${i + 1}. ${h}: ${p}`).join("\n")}
+
+## Usual prices (NPR)
+${en.prices.lead}
+${prices.map((p) => `- ${p.en}: ${p.npr}`).join("\n")}
+
+## ${en.prices.warrantyH}
+${en.prices.warranty}
 
 ## Areas covered
 ${en.areasSec.districts.map(([d, , places]) => `- ${d}: ${places}, and the rest of the district`).join("\n")}

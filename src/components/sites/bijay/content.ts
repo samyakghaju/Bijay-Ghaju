@@ -124,6 +124,12 @@ export const dict = {
       ],
     },
     reviews: { h2: "What customers say" },
+    prices: {
+      h2: "What repairs usually cost",
+      lead: "Usual prices, with the part and the work. Your exact price depends on the model and the fault. We tell you before we start.",
+      warrantyH: "30-day repair warranty",
+      warranty: "If the same fault comes back within 30 days, we fix it again free, including the part we fitted. New faults, water damage and voltage damage are not covered.",
+    },
     how: {
       h2: "How a repair works",
       lead: "No guessing about the cost. You say yes to the price before we start.",
@@ -263,6 +269,12 @@ export const dict = {
       ],
     },
     reviews: { h2: "ग्राहकहरू के भन्छन्" },
+    prices: {
+      h2: "मर्मतमा प्रायः कति लाग्छ",
+      lead: "पार्ट र काम सहितको सामान्य मूल्य। ठ्याक्कै मूल्य मोडल र समस्यामा भर पर्छ। काम सुरु गर्नुअघि नै बताउँछौं।",
+      warrantyH: "३० दिनको मर्मत वारेन्टी",
+      warranty: "३० दिनभित्र उही समस्या फेरि आए, हामीले राखेको पार्ट सहित निःशुल्क बनाइदिन्छौं। नयाँ समस्या, पानी वा भोल्टेजले भएको क्षति यसमा पर्दैन।",
+    },
     how: {
       h2: "मर्मत कसरी हुन्छ",
       lead: "खर्चबारे अन्दाज गर्नु पर्दैन। काम सुरु गर्नुअघि तपाईंले मूल्य स्वीकार गर्नुहुन्छ।",
@@ -327,6 +339,20 @@ export const repairPages = [
   { slug: "fridge-repair", en: "Fridge repair", ne: "फ्रिज मर्मत" },
   { slug: "washing-machine-repair", en: "Washing machine repair", ne: "वासिङ मेसिन मर्मत" },
 ] as const;
+
+/**
+ * Usual prices in rupees. First set 2026-12-29 from other Kathmandu shops' prices; the warranty is
+ * `prices` in both languages above. Change either only with Bijay's agreement. `job` is a repair id; the visit shows on every page.
+ */
+export const prices: readonly { job?: string; en: string; ne: string; npr: string }[] = [
+  { en: "Home visit and check", ne: "घरमै आएर जाँच", npr: "500" },
+  { job: "tv", en: "TV backlight", ne: "टिभीको ब्याकलाइट", npr: "2,500–6,000" },
+  { job: "tv", en: "TV power board", ne: "टिभीको पावर बोर्ड", npr: "1,500–4,500" },
+  { job: "fridge", en: "Fridge gas refill", ne: "फ्रिजमा ग्यास भर्ने", npr: "2,000–4,500" },
+  { job: "fridge", en: "Fridge thermostat", ne: "फ्रिजको थर्मोस्ट्याट", npr: "1,200–2,500" },
+  { job: "washing", en: "Washing machine belt", ne: "वासिङ मेसिनको बेल्ट", npr: "1,000–2,000" },
+  { job: "washing", en: "Washing machine drain pump", ne: "वासिङ मेसिनको ड्रेन पम्प", npr: "2,500–5,500" },
+];
 
 /**
  * Customer reviews, in the customer's own words and language. Real customers only, with their permission: never

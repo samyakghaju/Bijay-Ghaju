@@ -4,7 +4,7 @@ import { createContext, useContext, type ReactNode } from "react";
 
 import { dict, type Dict, type Lang } from "./content";
 
-export { CONTACT, dict, repairPages, repairs, reviews, type Dict, type Lang, type Repair, type Review } from "./content";
+export { CONTACT, dict, prices, repairPages, repairs, reviews, type Dict, type Lang, type Repair, type Review } from "./content";
 type Ctx = { lang: Lang; t: Dict; slug?: string; at: (id: string) => string };
 
 /** Sections only the home page has: from a repair page, links to them go through the home page. */
