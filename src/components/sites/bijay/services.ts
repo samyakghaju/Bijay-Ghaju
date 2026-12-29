@@ -1,4 +1,4 @@
-import { CONTACT, type Lang } from "./content";
+import { CONTACT, usualPrices, type Lang } from "./content";
 
 /**
  * The repair pages (/tv-repair, /fridge-repair, /washing-machine-repair, and the same under /ne): one page per
@@ -45,7 +45,7 @@ export const services: readonly Service[] = [
       ],
       stop: "Smoke, a burning smell or a popping sound? Unplug the TV and do not open the back. Parts inside can hold a dangerous charge even when it is unplugged.",
       faq: [
-        ["How much does TV repair cost?", "It depends on the fault and the part. We check the TV, tell you the exact price, and start only if you agree. Sending the model number on WhatsApp helps us tell you more before we come."],
+        ["How much does TV repair cost?", `It depends on the fault and the part. ${usualPrices("tv", "en")} We check the TV, tell you the exact price, and start only if you agree. Sending the model number on WhatsApp helps us tell you more before we come.`],
         ["Which TV brands do you repair?", "Every brand, including Samsung, LG, Sony, CG, TCL, Hisense and Himstar. If yours is still under warranty, call the brand's own service centre first, because an outside repair can end the warranty."],
         ["Can you repair my TV at home?", "Many faults can be fixed at your home. If the TV has to come to our workshop, we tell you why first."],
         ["Is it worth repairing an old TV?", "Often yes, when the fault is in the power board or backlight. If the screen itself is broken, a new TV can make more sense, and we will say so."],
@@ -70,7 +70,7 @@ export const services: readonly Service[] = [
       ],
       stop: "धुवाँ, जलेको गन्ध वा पड्केको आवाज आयो? टिभीको प्लग निकाल्नुहोस् र पछाडिको भाग नखोल्नुहोस्। प्लग निकालेपछि पनि भित्र खतरनाक करेन्ट बाँकी हुन सक्छ।",
       faq: [
-        ["टिभी मर्मत गर्न कति खर्च लाग्छ?", "गल्ती र पार्टअनुसार फरक पर्छ। हामी टिभी जाँचेर ठ्याक्कै मूल्य बताउँछौं र तपाईंले हुन्छ भनेपछि मात्र काम सुरु गर्छौं। मोडल नम्बर ह्वाट्सएपमा पठाउनुभयो भने आउनुअघि नै धेरै कुरा बताउन सक्छौं।"],
+        ["टिभी मर्मत गर्न कति खर्च लाग्छ?", `गल्ती र पार्टअनुसार फरक पर्छ। ${usualPrices("tv", "ne")} हामी टिभी जाँचेर ठ्याक्कै मूल्य बताउँछौं र तपाईंले हुन्छ भनेपछि मात्र काम सुरु गर्छौं। मोडल नम्बर ह्वाट्सएपमा पठाउनुभयो भने आउनुअघि नै धेरै कुरा बताउन सक्छौं।`],
         ["कुन-कुन ब्रान्डको टिभी मर्मत गर्नुहुन्छ?", "Samsung, LG, Sony, CG, TCL, Hisense र Himstar लगायत सबै ब्रान्डको। वारेन्टी बाँकी छ भने पहिले ब्रान्डकै सर्भिस सेन्टरमा फोन गर्नुहोस्, किनभने बाहिर मर्मत गराउँदा वारेन्टी सकिन सक्छ।"],
         ["घरमै टिभी मर्मत हुन्छ?", "धेरै समस्या घरमै बन्छन्। वर्कसपमा लैजानुपर्ने भए पहिले नै कारण बताउँछौं।"],
         ["पुरानो टिभी मर्मत गर्नु ठिक हो?", "पावर बोर्ड वा ब्याकलाइटको समस्या भए प्रायः ठिकै हुन्छ। स्क्रिन नै फुटेको भए नयाँ टिभी किन्नु उपयुक्त हुन सक्छ, र हामी त्यो पनि भन्छौं।"],
@@ -99,7 +99,7 @@ export const services: readonly Service[] = [
       ],
       stop: "Smell gas or something burning? Do not touch any switch near the fridge. Open the windows, turn off the main supply if you can reach it safely, and call us. Many newer fridges use a gas that can catch fire.",
       faq: [
-        ["How much does fridge repair cost?", "It depends on the fault and the part. We check the fridge, tell you the exact price, and start only if you agree."],
+        ["How much does fridge repair cost?", `It depends on the fault and the part. ${usualPrices("fridge", "en")} We check the fridge, tell you the exact price, and start only if you agree.`],
         ["Which fridge brands do you repair?", "Every brand, including Samsung, LG, Whirlpool, CG, Haier, Godrej and Himstar. If yours is still under warranty, call the brand's own service centre first, because an outside repair can end the warranty."],
         ["Does my fridge need a gas refill?", "Only if gas has leaked. A fridge does not use up its gas, so the leak has to be found and closed first. Otherwise the refill will not last."],
         ["Can you repair my fridge at home?", "Most fridge faults can be checked and fixed where the fridge stands. If it has to come to our workshop, we tell you why first."],
@@ -125,7 +125,7 @@ export const services: readonly Service[] = [
       ],
       stop: "ग्यास वा केही जलेको गन्ध आयो? फ्रिजनजिकको कुनै स्विच नछुनुहोस्। झ्याल खोल्नुहोस्, सुरक्षित रूपमा पुग्न सकिन्छ भने मेन स्विच बन्द गर्नुहोस्, र हामीलाई फोन गर्नुहोस्। धेरै नयाँ फ्रिजमा आगो लाग्न सक्ने ग्यास हुन्छ।",
       faq: [
-        ["फ्रिज मर्मत गर्न कति खर्च लाग्छ?", "गल्ती र पार्टअनुसार फरक पर्छ। हामी फ्रिज जाँचेर ठ्याक्कै मूल्य बताउँछौं र तपाईंले हुन्छ भनेपछि मात्र काम सुरु गर्छौं।"],
+        ["फ्रिज मर्मत गर्न कति खर्च लाग्छ?", `गल्ती र पार्टअनुसार फरक पर्छ। ${usualPrices("fridge", "ne")} हामी फ्रिज जाँचेर ठ्याक्कै मूल्य बताउँछौं र तपाईंले हुन्छ भनेपछि मात्र काम सुरु गर्छौं।`],
         ["कुन-कुन ब्रान्डको फ्रिज मर्मत गर्नुहुन्छ?", "Samsung, LG, Whirlpool, CG, Haier, Godrej र Himstar लगायत सबै ब्रान्डको। वारेन्टी बाँकी छ भने पहिले ब्रान्डकै सर्भिस सेन्टरमा फोन गर्नुहोस्, किनभने बाहिर मर्मत गराउँदा वारेन्टी सकिन सक्छ।"],
         ["मेरो फ्रिजमा ग्यास भर्नुपर्छ?", "ग्यास चुहिएको भए मात्र। फ्रिजको ग्यास चलाउँदैमा सकिँदैन, त्यसैले पहिले चुहिएको ठाउँ पत्ता लगाएर बन्द गर्नुपर्छ। नत्र भरेको ग्यास टिक्दैन।"],
         ["घरमै फ्रिज मर्मत हुन्छ?", "फ्रिजका धेरैजसो समस्या घरमै जाँचेर बनाउन सकिन्छ। वर्कसपमा लैजानुपर्ने भए पहिले नै कारण बताउँछौं।"],
@@ -155,7 +155,7 @@ export const services: readonly Service[] = [
       ],
       stop: "Getting a shock from the machine, or is there water near the plug? Do not touch the machine. Switch off the main supply first, then call us.",
       faq: [
-        ["How much does washing machine repair cost?", "It depends on the fault and the part. We check the machine, tell you the exact price, and start only if you agree."],
+        ["How much does washing machine repair cost?", `It depends on the fault and the part. ${usualPrices("washing", "en")} We check the machine, tell you the exact price, and start only if you agree.`],
         ["Which washing machine brands do you repair?", "Every brand, including Samsung, LG, Whirlpool, IFB, Haier, CG and Bosch. If yours is still under warranty, call the brand's own service centre first, because an outside repair can end the warranty."],
         ["Can you repair my washing machine at home?", "Most faults can be fixed where the machine stands. If it has to come to our workshop, we tell you why first."],
         ["My machine shows an error code. What should I do?", "Write the code down, or send us a photo of it on WhatsApp with the brand and model. It helps us find the fault faster."],
@@ -181,7 +181,7 @@ export const services: readonly Service[] = [
       ],
       stop: "मेसिनबाट करेन्ट लाग्छ, वा प्लगनजिक पानी छ? मेसिन नछुनुहोस्। पहिले मेन स्विच बन्द गर्नुहोस्, अनि हामीलाई फोन गर्नुहोस्।",
       faq: [
-        ["वासिङ मेसिन मर्मत गर्न कति खर्च लाग्छ?", "गल्ती र पार्टअनुसार फरक पर्छ। हामी मेसिन जाँचेर ठ्याक्कै मूल्य बताउँछौं र तपाईंले हुन्छ भनेपछि मात्र काम सुरु गर्छौं।"],
+        ["वासिङ मेसिन मर्मत गर्न कति खर्च लाग्छ?", `गल्ती र पार्टअनुसार फरक पर्छ। ${usualPrices("washing", "ne")} हामी मेसिन जाँचेर ठ्याक्कै मूल्य बताउँछौं र तपाईंले हुन्छ भनेपछि मात्र काम सुरु गर्छौं।`],
         ["कुन-कुन ब्रान्डको वासिङ मेसिन मर्मत गर्नुहुन्छ?", "Samsung, LG, Whirlpool, IFB, Haier, CG र Bosch लगायत सबै ब्रान्डको। वारेन्टी बाँकी छ भने पहिले ब्रान्डकै सर्भिस सेन्टरमा फोन गर्नुहोस्, किनभने बाहिर मर्मत गराउँदा वारेन्टी सकिन सक्छ।"],
         ["घरमै वासिङ मेसिन मर्मत हुन्छ?", "धेरैजसो समस्या घरमै बन्छन्। वर्कसपमा लैजानुपर्ने भए पहिले नै कारण बताउँछौं।"],
         ["मेसिनमा एरर कोड देखिन्छ, के गर्ने?", "कोड टिप्नुहोस्, वा ब्रान्ड र मोडलसहित त्यसको फोटो ह्वाट्सएपमा पठाउनुहोस्। गल्ती छिटो पत्ता लगाउन सजिलो हुन्छ।"],

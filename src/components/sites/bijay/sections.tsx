@@ -325,6 +325,7 @@ export function Footer() {
             <ul>
               <li><a href={at("repairs")}>{t.nav.repairs}</a></li>
               <li><a href="#how">{t.nav.how}</a></li>
+              <li><a href="#prices">{t.nav.prices}</a></li>
               <li><a href={at("about")}>{t.nav.about}</a></li>
               <li><a href="#faq">{t.nav.faq}</a></li>
               <li><a href="#areas">{t.nav.areas}</a></li>

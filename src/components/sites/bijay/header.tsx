@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 
 import { CONTACT, useLang } from "./i18n";
 
-const ids = ["repairs", "how", "about", "faq", "contact"] as const;
+const ids = ["repairs", "how", "prices", "about", "faq", "contact"] as const;
 
 /** Overlay plus panel: Escape and the overlay close it, the page stops scrolling, focus goes in and comes back. */
 function Layer({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {

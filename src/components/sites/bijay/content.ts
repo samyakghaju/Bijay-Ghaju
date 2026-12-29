@@ -16,10 +16,13 @@ export const CONTACT = {
 
 export type Lang = "en" | "ne";
 
+/** What a home visit and check usually costs, in rupees: the price list and the FAQ both read it. */
+const VISIT_NPR = "500";
+
 export const dict = {
   en: {
     skip: "Skip to content",
-    nav: { repairs: "Repairs", how: "How it works", about: "About", faq: "FAQ", areas: "Areas", contact: "Contact" },
+    nav: { repairs: "Repairs", how: "How it works", prices: "Prices", about: "About", faq: "FAQ", areas: "Areas", contact: "Contact" },
     langSwitch: "नेपाली",
     langSwitchLabel: "नेपालीमा हेर्नुहोस् (View in Nepali)",
     openMenu: "Open menu",
@@ -33,7 +36,7 @@ export const dict = {
       h1a: "Broken TV or fridge?",
       h1b: "We fix it.",
       lead: "Bring it to our shop or book a technician to your home. We check it, quote it, then repair it.",
-      ticks: ["Price agreed before work starts", "Home visits across Kathmandu, Lalitpur and Bhaktapur"],
+      ticks: ["Price agreed before work starts", "30-day repair warranty", "Home visits across Kathmandu, Lalitpur and Bhaktapur"],
     },
     booking: {
       h2: "Book a repair",
@@ -115,7 +118,8 @@ export const dict = {
       h2: "Questions people ask",
       items: [
         ["Do I pay before you fix it?", "No. We check the fault and tell you the price first. You pay once the repair is done and tested in front of you."],
-        ["Is there a charge just to check it?", "If your visit or check-up has a fee, we tell you the exact amount on the phone first. Nobody comes until you say yes to it."],
+        ["Is there a charge just to check it?", `A home visit and check is usually NPR ${VISIT_NPR}. We confirm the exact amount on the phone first, and nobody comes until you say yes to it.`],
+        ["Is there a warranty on the repair?", "Yes, 30 days. If the same fault comes back in that time, we fix it again free, including the part we fitted. New faults, water damage and voltage damage are not covered."],
         ["Which areas do you come to?", "Anywhere in Kathmandu, Lalitpur and Bhaktapur. You can also bring your device to our office near Himchuli Academy, Madhyapur Thimi, Bhaktapur. Please call before you come."],
         ["How long does a repair take?", "Small faults are often fixed on the spot. If a part has to be ordered, we tell you how long it will take before we start."],
         ["Which brands do you repair?", "Every brand, including older and less common models. Tell us the make and model when you book and we'll tell you straight away."],
@@ -164,7 +168,7 @@ export const dict = {
   },
   ne: {
     skip: "मुख्य भागमा जानुहोस्",
-    nav: { repairs: "मर्मत सेवा", how: "प्रक्रिया", about: "हाम्रोबारे", faq: "प्रश्नोत्तर", areas: "सेवा क्षेत्र", contact: "सम्पर्क" },
+    nav: { repairs: "मर्मत सेवा", how: "प्रक्रिया", prices: "मूल्य", about: "हाम्रोबारे", faq: "प्रश्नोत्तर", areas: "सेवा क्षेत्र", contact: "सम्पर्क" },
     langSwitch: "English",
     langSwitchLabel: "View in English (अंग्रेजीमा हेर्नुहोस्)",
     openMenu: "मेनु खोल्नुहोस्",
@@ -178,7 +182,7 @@ export const dict = {
       h1a: "टिभी वा फ्रिज बिग्रियो?",
       h1b: "हामी बनाउँछौं।",
       lead: "हाम्रो पसलमा ल्याउनुहोस् वा घरमै प्राविधिक बोलाउनुहोस्। हामी जाँच्छौं, मूल्य बताउँछौं, अनि मर्मत गर्छौं।",
-      ticks: ["काम सुरु गर्नुअघि नै मूल्य तय", "काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा"],
+      ticks: ["काम सुरु गर्नुअघि नै मूल्य तय", "३० दिनको मर्मत वारेन्टी", "काठमाडौं, ललितपुर र भक्तपुरभरि घरमै सेवा"],
     },
     booking: {
       h2: "मर्मत बुक गर्नुहोस्",
@@ -260,7 +264,8 @@ export const dict = {
       h2: "धेरैले सोध्ने प्रश्न",
       items: [
         ["मर्मत गर्नुअघि नै पैसा तिर्नुपर्छ?", "पर्दैन। पहिले गल्ती जाँचेर मूल्य बताउँछौं। मर्मत सकिएर तपाईंकै अगाडि चलाएर जाँचेपछि मात्र तिर्नुहुन्छ।"],
-        ["जाँच्न मात्रै पनि शुल्क लाग्छ?", "घरमा आउने वा जाँच्ने शुल्क लाग्ने भए, पहिले नै फोनमा ठ्याक्कै रकम बताउँछौं। तपाईंले हुन्छ भनेपछि मात्र हामी आउँछौं।"],
+        ["जाँच्न मात्रै पनि शुल्क लाग्छ?", `घरमै आएर जाँचेको प्रायः रु ${VISIT_NPR} लाग्छ। ठ्याक्कै रकम पहिले नै फोनमा बताउँछौं, तपाईंले हुन्छ भनेपछि मात्र आउँछौं।`],
+        ["मर्मतको वारेन्टी छ?", "छ, ३० दिनको। त्यसभित्र उही समस्या फेरि आए, हामीले राखेको पार्ट सहित निःशुल्क बनाइदिन्छौं। नयाँ समस्या, पानी वा भोल्टेजले भएको क्षति यसमा पर्दैन।"],
         ["कुन-कुन ठाउँमा आउनुहुन्छ?", "काठमाडौं, ललितपुर र भक्तपुरभरि। उपकरण मध्यपुर थिमि, भक्तपुरको हिमचुली एकेडेमी नजिकैको हाम्रो कार्यालयमा पनि ल्याउन सक्नुहुन्छ। आउनुअघि फोन गर्नुहोस्।"],
         ["मर्मत गर्न कति समय लाग्छ?", "साना समस्या प्रायः तुरुन्तै बन्छन्। पार्ट मगाउनुपर्ने भए, काम सुरु गर्नुअघि नै कति समय लाग्छ बताउँछौं।"],
         ["कुन-कुन ब्रान्डको मर्मत गर्नुहुन्छ?", "पुराना र कम पाइने मोडलसहित सबै ब्रान्डको। बुक गर्दा ब्रान्ड र मोडल भन्नुहोस्, हामी तुरुन्तै बताउँछौं।"],
@@ -345,7 +350,7 @@ export const repairPages = [
  * `prices` in both languages above. Change either only with Bijay's agreement. `job` is a repair id; the visit shows on every page.
  */
 export const prices: readonly { job?: string; en: string; ne: string; npr: string }[] = [
-  { en: "Home visit and check", ne: "घरमै आएर जाँच", npr: "500" },
+  { en: "Home visit and check", ne: "घरमै आएर जाँच", npr: VISIT_NPR },
   { job: "tv", en: "TV backlight", ne: "टिभीको ब्याकलाइट", npr: "2,500–6,000" },
   { job: "tv", en: "TV power board", ne: "टिभीको पावर बोर्ड", npr: "1,500–4,500" },
   { job: "fridge", en: "Fridge gas refill", ne: "फ्रिजमा ग्यास भर्ने", npr: "2,000–4,500" },
@@ -353,6 +358,12 @@ export const prices: readonly { job?: string; en: string; ne: string; npr: strin
   { job: "washing", en: "Washing machine belt", ne: "वासिङ मेसिनको बेल्ट", npr: "1,000–2,000" },
   { job: "washing", en: "Washing machine drain pump", ne: "वासिङ मेसिनको ड्रेन पम्प", npr: "2,500–5,500" },
 ];
+
+/** One repair's usual prices as a sentence, for the cost question on its page. */
+export const usualPrices = (job: string, lang: Lang) => {
+  const list = prices.filter((p) => p.job === job).map((p) => `${p[lang]} ${lang === "ne" ? "रु" : "NPR"} ${p.npr}`).join(", ");
+  return lang === "ne" ? `सामान्य मूल्य: ${list}।` : `Usual prices: ${list}.`;
+};
 
 /**
  * Customer reviews, in the customer's own words and language. Real customers only, with their permission: never
